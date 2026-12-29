@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essensplanung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Essensplanung</h1>
+        <p class="text-slate-300 text-sm mt-0.5">
+          Leicht bekömmlich, ausgewogen nach DGE-Richtwerten für aktive Erwachsene.
+        </p>
+      </div>
+      <div class="text-xs font-medium text-slate-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0 self-start sm:self-auto">
+        Aktuell für <span id="header-people" class="text-white font-semibold">20</span> Personen
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- 1. Anonymes Eingabeformular -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div class="mb-4">
+        <h2 class="text-lg font-semibold text-slate-900">1. Deine Angaben eintragen (anonym)</h2>
+        <p class="text-xs text-slate-500">Andere können deinen Eintrag nicht einsehen.</p>
+      </div>
+
+      <form id="pref-form" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="allergies" class="block text-sm font-medium text-slate-700 mb-1">
+              Allergien / Unverträglichkeiten
+            </label>
+            <input type="text" id="allergies" placeholder="falls keine, einfach leer lassen"
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div>
+            <label for="preferences" class="block text-sm font-medium text-slate-700 mb-1">
+              Essensvorlieben / No-Gos
+            </label>
+            <input type="text" id="preferences" placeholder="z. B. vegan, No-Gos, Wünsche..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn"
+          class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-2.5 rounded-lg transition cursor-pointer text-sm">
+          Anonym speichern
+        </button>
+
+        <p id="form-status" class="text-sm hidden mt-2"></p>
+      </form>
+    </section>
+
+    <!-- 2. Tabs: Wochenplan, Einkaufsliste, Kochanleitung, Verwaltung -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="flex border-b border-slate-200 bg-slate-100/70 overflow-x-auto">
+        <button data-tab="plan"
+          class="tab-btn flex-1 min-w-[100px] py-3.5 px-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white cursor-pointer whitespace-nowrap">
+          Wochenplan
+        </button>
+        <button data-tab="list"
+          class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
+          Einkaufsliste
+        </button>
+        <button data-tab="cook"
+          class="tab-btn flex-1 min-w-[120px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
+          Kochanleitung
+        </button>
+        <button data-tab="admin"
+          class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
+          Verwaltung
+        </button>
+      </div>
+
+      <!-- TAB 1: Wochenplan (reine Leseansicht) -->
+      <div id="tab-plan" class="p-6">
+        <div class="mb-5">
+          <h2 class="text-lg font-semibold text-slate-900">
+            Wochenplan (Mittagessen für <span id="label-people">20</span> Personen)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Überwiegend vegetarisch, schnell, günstig & mit ausgewogenen Aromen.
+          </p>
+        </div>
+
+        <div id="plan-days" class="space-y-4">
+          <p class="text-sm text-slate-500 italic">Noch kein Wochenplan geladen. Einen neuen Plan kannst du im Tab „Verwaltung“ generieren.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: Einkaufsliste (nach Supermarktabteilung & live skaliert) -->
+      <div id="tab-list" class="p-6 hidden">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">
+              Einkaufsliste (<span id="label-people-list">20</span> Personen)
+            </h2>
+            <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – zum Abhaken einfach anklicken.</p>
+          </div>
+          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+            Live skaliert
+          </span>
+        </div>
+        <div id="shopping-list" class="space-y-5">
+          <p class="text-sm text-slate-500 italic">Generiere zuerst einen Wochenplan im Tab „Verwaltung“, damit hier die Einkaufsliste erscheint.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: Kochanleitung (live skaliert) -->
+      <div id="tab-cook" class="p-6 hidden">
+        <div class="mb-4">
+          <h2 class="text-lg font-semibold text-slate-900">Kochanleitung (<span id="label-people-cook">20</span> Personen)</h2>
+          <p class="text-xs text-slate-500">Klicke auf einen Wochentag, um die Schritt-für-Schritt-Anleitung aufzuklappen.</p>
+        </div>
+        <div id="cooking-instructions" class="space-y-3">
+          <p class="text-sm text-slate-500 italic">Generiere zuerst einen Wochenplan im Tab „Verwaltung“, damit hier die Kochanleitungen erscheinen.</p>
+        </div>
+      </div>
+
+      <!-- TAB 4: Verwaltung (Personenzahl, Fleisch, Tauschen, Generieren, Geschützter Bereich, Reset) -->
+      <div id="tab-admin" class="p-6 hidden space-y-6">
+
+        <!-- Personenzahl -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Personenzahl</h3>
+            <p class="text-xs text-slate-500">Mengen in Einkaufsliste und Kochanleitung werden automatisch live umgerechnet.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="people-count" class="text-xs font-medium text-slate-600">Personen:</label>
+            <input type="number" id="people-count" min="1" max="100" value="20"
+              class="w-20 bg-white text-slate-900 text-center font-semibold rounded-lg border border-slate-300 px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <!-- Wochenplan generieren -->
+        <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / ersetzen</h3>
+              <p class="text-xs text-amber-900/80">
+                Erstellt einen komplett neuen Plan unter Berücksichtigung aller gespeicherten Allergien, Vorlieben und der unten gesetzten Fleisch-Tage.
+              </p>
+            </div>
+            <button id="generate-btn" type="button"
+              class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition shrink-0 cursor-pointer text-sm">
+              Neuen Wochenplan generieren
+            </button>
+          </div>
+
+          <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
+            <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
+            <p class="text-xs">Die KI erstellt den Wochenplan, die Einkaufsliste und die Kochanleitungen...</p>
+          </div>
+
+          <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
+        </div>
+
+        <!-- Wochentage verwalten (Fleisch-Auswahl & einzeln tauschen) -->
+        <div class="space-y-2.5">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Tage einzeln steuern (Fleisch & Tauschen)</h3>
+            <p class="text-xs text-slate-500">Wähle hier die Tage mit Fleisch aus oder tausche ein einzelnes Gericht gezielt aus.</p>
+          </div>
+          <div id="admin-days" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden"></div>
+        </div>
+
+        <!-- Passwortgeschützter Bereich: Einträge & KI-Begründung -->
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">Geschützter Bereich (Einblick & KI-Erklärung)</h3>
+              <p class="text-xs text-slate-500">Nur mit Admin-Kennwort abrufbar.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input type="password" id="admin-password" placeholder="Kennwort"
+                class="w-36 bg-white text-slate-900 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-slate-600" />
+              <button id="unlock-admin-btn" type="button"
+                class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer transition">
+                Entsperren
+              </button>
+            </div>
+          </div>
+
+          <p id="admin-pw-error" class="text-xs text-red-600 hidden"></p>
+
+          <div id="protected-admin-area" class="hidden pt-2 border-t border-slate-200 space-y-3">
+            <div class="flex flex-wrap gap-2">
+              <button id="show-entries-btn" type="button"
+                class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
+                Alle bisherigen Einträge anzeigen
+              </button>
+              <button id="explain-plan-btn" type="button"
+                class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
+                KI fragen: Warum dieser Plan?
+              </button>
+            </div>
+            <div id="protected-output" class="hidden p-3.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 space-y-2 whitespace-pre-line"></div>
+          </div>
+        </div>
+
+        <!-- Einträge zurücksetzen -->
+        <div class="p-4 rounded-xl border border-red-200 bg-red-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-red-900">Datenbank zurücksetzen</h3>
+            <p class="text-xs text-red-800/80">Löscht alle bisher anonym gespeicherten Allergien und Vorlieben unwiderruflich (z. B. für eine neue Gruppe).</p>
+          </div>
+          <button id="open-reset-btn" type="button"
+            class="text-xs font-medium text-red-700 bg-white hover:bg-red-50 border border-red-300 px-4 py-2 rounded-lg transition cursor-pointer shrink-0">
+            Alle Einträge zurücksetzen
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Reset mit doppelter Bestätigung -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Alle Einträge wirklich löschen?</h3>
+      <p class="text-sm text-slate-600">
+        Dadurch werden <strong>alle bisher gespeicherten Allergien und Vorlieben</strong> unwiderruflich gelöscht (z. B. für eine neue Gruppe).
+      </p>
+      <div>
+        <label for="reset-confirm-input" class="block text-xs font-medium text-slate-700 mb-1">
+          Tippe zur Bestätigung <strong>LÖSCHEN</strong> ein:
+        </label>
+        <input type="text" id="reset-confirm-input" autocomplete="off" placeholder="LÖSCHEN"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
+      </div>
+      <p id="reset-status" class="text-xs hidden"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-reset-btn" type="button"
+          class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">
+          Abbrechen
+        </button>
+        <button id="confirm-reset-btn" type="button" disabled
+          class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer">
+          Endgültig löschen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase & App-Logik -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnr2rbHkJNW6aYzUFvnylV63JfBNwQiP4",
+      authDomain: "kueste-essensplanung.firebaseapp.com",
+      databaseURL: "https://kueste-essensplanung-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "kueste-essensplanung",
+      storageBucket: "kueste-essensplanung.firebasestorage.app",
+      messagingSenderId: "787131227994",
+      appId: "1:787131227994:web:0ee4650ec39319fdf81d63"
+    };
+
+    const CLOUD_FUNCTION_URL = "https://europe-west3-kueste-essensplanung.cloudfunctions.net/generateMealPlan";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+    const meatSelection = new Set();
+    let currentPlan = null;
+    let basePeopleCount = 20;
+
+    function formatNumber(n) {
+      if (Number.isInteger(n)) return String(n);
+      return (Math.round(n * 10) / 10).toString().replace(".", ",");
+    }
+
+    function scaleText(text, factor) {
+      if (!text || factor === 1) return text;
+      return text.replace(/^\s*(\d+(?:[.,]\d+)?)/, (match, numStr) => {
+        const val = parseFloat(numStr.replace(",", "."));
+        if (isNaN(val)) return match;
+        return formatNumber(val * factor);
+      });
+    }
+
+    function getDepartment(item) {
+      const s = item.toLowerCase();
+      if (/(hähnchen|pute|rind|schwein|lachs|fisch|thunfisch|garnelen|wurst|hack|fleisch|speck|schinken|filet)/.test(s)) {
+        return "Fleisch & Fisch";
+      }
+      if (/(milch|joghurt|quark|sahne|käse|mozzarella|feta|parmesan|butter|ei|eier|tofu|schmand|frischkäse|creme)/.test(s)) {
+        return "Kühlregal / Milchprodukte";
+      }
+      if (/(zwiebel|knoblauch|tomate|paprika|karotte|möhre|zucchini|gurke|brokkoli|spinat|salat|kartoffel|lauch|porree|pilz|champignon|zitrone|limette|ingwer|petersilie|basilikum|koriander|kohl|apfel|birne|avocado|kräuter)/.test(s)) {
+        return "Obst & Gemüse";
+      }
+      if (/(nudel|pasta|spaghetti|penne|reis|couscous|bulgur|linse|bohne|kichererbse|hafer|mehl|brot|brötchen|wrap|tortilla|dose|passiert|mais|pesto)/.test(s)) {
+        return "Trockenwaren & Hülsenfrüchte";
+      }
+      if (/(öl|olivenöl|rapsöl|essig|salz|pfeffer|paprikapulver|curry|kurkuma|kreuzkümmel|oregano|thymian|rosmarin|sojasauce|senf|honig|zucker|brühe|gewürz|chili|zimt)/.test(s)) {
+        return "Gewürze & Öle";
+      }
+      return "Sonstiges";
+    }
+
+    const departmentOrder = [
+      "Obst & Gemüse",
+      "Kühlregal / Milchprodukte",
+      "Fleisch & Fisch",
+      "Trockenwaren & Hülsenfrüchte",
+      "Gewürze & Öle",
+      "Sonstiges"
+    ];
+
+    function getPeopleCount() {
+      const val = Number(document.getElementById("people-count").value);
+      return Math.max(1, Math.min(100, val || 20));
+    }
+
+    function updatePeopleLabels(val) {
+      document.getElementById("header-people").textContent = val;
+      document.getElementById("label-people").textContent = val;
+      document.getElementById("label-people-list").textContent = val;
+      document.getElementById("label-people-cook").textContent = val;
+    }
+
+    document.getElementById("people-count").addEventListener("input", () => {
+      const val = getPeopleCount();
+      updatePeopleLabels(val);
+      if (currentPlan) renderPlan();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn flex-1 min-w-[100px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap";
+        });
+        btn.className = "tab-btn flex-1 min-w-[100px] py-3.5 px-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white cursor-pointer whitespace-nowrap";
+        document.getElementById("tab-plan").classList.toggle("hidden", target !== "plan");
+        document.getElementById("tab-list").classList.toggle("hidden", target !== "list");
+        document.getElementById("tab-cook").classList.toggle("hidden", target !== "cook");
+        document.getElementById("tab-admin").classList.toggle("hidden", target !== "admin");
+      });
+    });
+
+    function renderAdminDays() {
+      const adminDays = document.getElementById("admin-days");
+      adminDays.innerHTML = "";
+      weekdays.forEach((day) => {
+        const planIndex = currentPlan && currentPlan.days ? currentPlan.days.findIndex((d) => d.day === day) : -1;
+        const planItem = planIndex >= 0 ? currentPlan.days[planIndex] : null;
+        const checked = meatSelection.has(day) || (planItem ? !!planItem.isMeat : false);
+        if (checked) meatSelection.add(day);
+
+        const row = document.createElement("div");
+        row.className = "px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <span class="font-semibold text-emerald-700 mr-2">${day}</span>
+            <span class="text-slate-600 text-xs">${planItem ? planItem.title : "Noch kein Gericht generiert"}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg cursor-pointer">
+              <input type="checkbox" class="meat-toggle accent-rose-600" data-day="${day}" ${checked ? "checked" : ""} />
+              Mit Fleisch
+            </label>
+            <button type="button" data-index="${planIndex}" ${planItem ? "" : "disabled"}
+              class="swap-btn text-xs bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-300 text-slate-700 font-medium px-3 py-1.5 rounded-lg cursor-pointer transition">
+              ↻ Tauschen
+            </button>
+          </div>
+        `;
+        adminDays.appendChild(row);
+      });
+
+      document.querySelectorAll(".meat-toggle").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) meatSelection.add(cb.dataset.day);
+          else meatSelection.delete(cb.dataset.day);
+          if (currentPlan && currentPlan.days) {
+            const target = currentPlan.days.find((d) => d.day === cb.dataset.day);
+            if (target) target.isMeat = cb.checked;
+            renderPlan();
+          }
+        });
+      });
+
+      document.querySelectorAll(".swap-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.index);
+          if (idx >= 0) swapDay(idx, btn);
+        });
+      });
+    }
+
+    const form = document.getElementById("pref-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const formStatus = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Speichere...";
+      formStatus.classList.add("hidden");
+
+      try {
+        await addDoc(collection(db, "entries"), {
+          allergies: document.getElementById("allergies").value.trim(),
+          preferences: document.getElementById("preferences").value.trim(),
+          createdAt: serverTimestamp()
+        });
+        form.reset();
+        formStatus.textContent = "✅ Danke! Deine Angaben wurden anonym und sicher gespeichert.";
+        formStatus.className = "text-sm mt-2 text-emerald-700 font-medium";
+      } catch (err) {
+        console.error(err);
+        formStatus.textContent = "❌ Fehler beim Speichern. Bitte prüfe die Firestore-Regeln oder versuche es später erneut.";
+        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Anonym speichern";
+      }
+    });
+
+    const resetModal = document.getElementById("reset-modal");
+    const resetInput = document.getElementById("reset-confirm-input");
+    const confirmResetBtn = document.getElementById("confirm-reset-btn");
+    const resetStatus = document.getElementById("reset-status");
+
+    document.getElementById("open-reset-btn").addEventListener("click", () => {
+      resetInput.value = "";
+      confirmResetBtn.disabled = true;
+      resetStatus.classList.add("hidden");
+      resetModal.classList.remove("hidden");
+      resetModal.classList.add("flex");
+    });
+
+    document.getElementById("cancel-reset-btn").addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+
+    resetInput.addEventListener("input", () => {
+      confirmResetBtn.disabled = resetInput.value.trim().toUpperCase() !== "LÖSCHEN";
+    });
+
+    confirmResetBtn.addEventListener("click", async () => {
+      confirmResetBtn.disabled = true;
+      confirmResetBtn.textContent = "Lösche...";
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "resetEntries" })
+        });
+        if (!res.ok) throw new Error("Serverfehler: " + res.status);
+        resetStatus.textContent = "✅ Alle Einträge wurden erfolgreich gelöscht.";
+        resetStatus.className = "text-xs text-emerald-700 font-medium";
+        setTimeout(() => {
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        resetStatus.textContent = "❌ Löschen fehlgeschlagen. Prüfe die Cloud Function URL.";
+        resetStatus.className = "text-xs text-red-600 font-medium";
+      } finally {
+        confirmResetBtn.textContent = "Endgültig löschen";
+        confirmResetBtn.disabled = resetInput.value.trim().toUpperCase() !== "LÖSCHEN";
+      }
+    });
+
+    function renderPlan() {
+      const container = document.getElementById("plan-days");
+      const listContainer = document.getElementById("shopping-list");
+      const cookContainer = document.getElementById("cooking-instructions");
+
+      if (!currentPlan || !currentPlan.days) return;
+
+      const factor = getPeopleCount() / basePeopleCount;
+
+      container.innerHTML = "";
+      listContainer.innerHTML = "";
+      cookContainer.innerHTML = "";
+
+      currentPlan.days.forEach((item) => {
+        const isMeat = meatSelection.has(item.day) || !!item.isMeat;
+
+        const card = document.createElement("div");
+        card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/70";
+        card.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">${item.day}</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isMeat ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
+              ${isMeat ? 'Mit Fleisch' : 'Vegetarisch'}
+            </span>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 mt-1">${item.title}</h3>
+          <p class="text-sm text-slate-700 mt-1.5">${item.description || ""}</p>
+          <p class="text-xs text-slate-600 mt-2"><strong>Aromen & Gewürze:</strong> ${item.spices || ""}</p>
+          <p class="text-xs text-emerald-800 mt-1"><strong>Allergiker-Tipp:</strong> ${item.allergyTip || ""}</p>
+        `;
+        container.appendChild(card);
+
+        const details = document.createElement("details");
+        details.className = "border border-slate-200 rounded-xl bg-slate-50/70 group";
+        const stepsHtml = (item.steps || []).map((s) => `<li class="pl-1">${s}</li>`).join("");
+        const ingHtml = (item.ingredients || []).map((ing) => `<li>${scaleText(ing, factor)}</li>`).join("");
+        details.innerHTML = `
+          <summary class="px-4 py-3 font-semibold text-sm text-slate-900 cursor-pointer flex items-center justify-between list-none">
+            <span><span class="text-emerald-700 mr-2">${item.day}:</span> ${item.title}</span>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-4 pb-4 pt-1 border-t border-slate-200 space-y-3 text-sm text-slate-700">
+            ${ingHtml ? `<div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Zutaten</p><ul class="list-disc list-inside text-xs space-y-0.5">${ingHtml}</ul></div>` : ""}
+            <div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Schritt-für-Schritt</p><ol class="list-decimal list-inside space-y-1.5 text-sm">${stepsHtml}</ol></div>
+          </div>
+        `;
+        cookContainer.appendChild(details);
+      });
+
+      const grouped = {};
+      departmentOrder.forEach((d) => { grouped[d] = []; });
+
+      (currentPlan.shoppingList || []).forEach((entry) => {
+        const dept = getDepartment(entry);
+        grouped[dept].push(scaleText(entry, factor));
+      });
+
+      let shopIdx = 0;
+      departmentOrder.forEach((dept) => {
+        const items = grouped[dept];
+        if (!items || !items.length) return;
+
+        const section = document.createElement("div");
+        section.className = "space-y-2";
+        section.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1">
+            ${dept}
+          </h3>
+        `;
+        items.forEach((entry) => {
+          const row = document.createElement("label");
+          row.className = "flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 border border-slate-100 cursor-pointer text-sm";
+          row.innerHTML = `
+            <input type="checkbox" id="shop-${shopIdx++}" class="w-4 h-4 accent-emerald-600 rounded" />
+            <span class="text-slate-800">${entry}</span>
+          `;
+          section.appendChild(row);
+        });
+        listContainer.appendChild(section);
+      });
+
+      renderAdminDays();
+    }
+
+    const genBtn = document.getElementById("generate-btn");
+    const loading = document.getElementById("plan-loading");
+    const planErr = document.getElementById("plan-error");
+
+    genBtn.addEventListener("click", async () => {
+      if (currentPlan) {
+        const ok = confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden komplett ersetzt. Wirklich neu generieren?");
+        if (!ok) return;
+      }
+
+      genBtn.disabled = true;
+      loading.classList.remove("hidden");
+      planErr.classList.add("hidden");
+
+      const people = getPeopleCount();
+
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "full",
+            peopleCount: people,
+            meatDays: Array.from(meatSelection)
+          })
+        });
+        if (!res.ok) throw new Error("Serverfehler: " + res.status);
+        currentPlan = await res.json();
+        basePeopleCount = people;
+        renderPlan();
+      } catch (err) {
+        console.error(err);
+        planErr.textContent = "Konnte den Wochenplan nicht laden. Prüfe, ob die Cloud Function erreichbar ist.";
+        planErr.classList.remove("hidden");
+      } finally {
+        loading.classList.add("hidden");
+        genBtn.disabled = false;
+      }
+    });
+
+    async function swapDay(index, btn) {
+      const targetDay = currentPlan.days[index];
+      btn.disabled = true;
+      btn.textContent = "Lädt...";
+
+      const people = getPeopleCount();
+
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "swap",
+            day: targetDay.day,
+            peopleCount: people,
+            meatDays: Array.from(meatSelection),
+            currentTitle: targetDay.title,
+            otherTitles: currentPlan.days.map((d) => d.title)
+          })
+        });
+        if (!res.ok) throw new Error("Serverfehler");
+        const data = await res.json();
+        if (data.dayItem) currentPlan.days[index] = data.dayItem;
+        if (data.shoppingList) currentPlan.shoppingList = data.shoppingList;
+        basePeopleCount = people;
+        renderPlan();
+      } catch (err) {
+        console.error(err);
+        alert("Konnte diesen Tag gerade nicht tauschen.");
+        btn.disabled = false;
+        btn.textContent = "↻ Tauschen";
+      }
+    }
+
+    let savedAdminPw = "";
+    const adminPwInput = document.getElementById("admin-password");
+    const adminPwErr = document.getElementById("admin-pw-error");
+    const protectedArea = document.getElementById("protected-admin-area");
+    const protectedOut = document.getElementById("protected-output");
+
+    document.getElementById("unlock-admin-btn").addEventListener("click", async () => {
+      const pw = adminPwInput.value;
+      if (!pw) return;
+      adminPwErr.classList.add("hidden");
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "getEntries", password: pw })
+        });
+        if (res.status === 403) {
+          adminPwErr.textContent = "Falsches Kennwort.";
+          adminPwErr.classList.remove("hidden");
+          protectedArea.classList.add("hidden");
+          return;
+        }
+        if (!res.ok) throw new Error("Serverfehler");
+        savedAdminPw = pw;
+        protectedArea.classList.remove("hidden");
+        adminPwInput.value = "";
+      } catch (err) {
+        adminPwErr.textContent = "Verbindung zur Cloud Function fehlgeschlagen.";
+        adminPwErr.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("show-entries-btn").addEventListener("click", async () => {
+      protectedOut.classList.remove("hidden");
+      protectedOut.textContent = "Lade Einträge...";
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "getEntries", password: savedAdminPw })
+        });
+        const data = await res.json();
+        if (!data.entries || !data.entries.length) {
+          protectedOut.textContent = "Aktuell sind keine Einträge gespeichert.";
+          return;
+        }
+        protectedOut.textContent = data.entries
+          .map((e, i) => `${i + 1}. Allergien: ${e.allergies} | Vorlieben: ${e.preferences}`)
+          .join("\n");
+      } catch (err) {
+        protectedOut.textContent = "Fehler beim Laden der Einträge.";
+      }
+    });
+
+    document.getElementById("explain-plan-btn").addEventListener("click", async () => {
+      if (!currentPlan || !currentPlan.days) {
+        protectedOut.classList.remove("hidden");
+        protectedOut.textContent = "Generiere zuerst einen Wochenplan, damit die KI ihn erklären kann.";
+        return;
+      }
+      protectedOut.classList.remove("hidden");
+      protectedOut.textContent = "Die KI formuliert ihre Begründung...";
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "explainPlan",
+            password: savedAdminPw,
+            days: currentPlan.days
+          })
+        });
+        const data = await res.json();
+        protectedOut.textContent = data.explanation || "Keine Begründung erhalten.";
+      } catch (err) {
+        protectedOut.textContent = "Fehler beim Abrufen der KI-Begründung.";
+      }
+    });
+
+    renderAdminDays();
+  </script>
+</body>
+</html>
