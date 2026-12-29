@@ -189,7 +189,7 @@
       <!-- TAB 4: Verwaltung (komplett passwortgeschützt) -->
       <div id="tab-admin" class="p-6 hidden space-y-6">
 
-        <!-- Allgemeiner, dezenter Hinweis in der Verwaltung -->
+        <!-- Allgemeiner, dezenter Hinweis in der Verwaltung (bleibt dauerhaft stehen) -->
         <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed">
           <strong class="font-semibold">Hinweis zur Nutzung:</strong> Das erneute Generieren oder Anpassen von Plänen nutzt KI- und Cloud-Kontingente. Übermäßiges Klicken kann Kosten verursachen und im Zweifel zu einem automatischen Stopp der Anwendung (Limit/Sperre) führen.
         </div>
@@ -232,6 +232,18 @@
             <button id="lock-admin-btn" type="button"
               class="text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-300 bg-white px-3 py-1.5 rounded-lg cursor-pointer">
               Sperren
+            </button>
+          </div>
+
+          <!-- Zusätzliche Benachrichtigung nach dem Login (muss weggeklickt werden) -->
+          <div id="admin-login-notice" class="hidden p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="text-xs leading-relaxed">
+              <strong class="block text-amber-900 font-semibold mb-0.5">Hinweis nach dem Login</strong>
+              Bitte beachte: Übermäßiges Generieren oder Anpassen von Plänen kann Kosten verursachen und im Zweifel zu einem automatischen Stopp der Anwendung führen.
+            </div>
+            <button id="dismiss-login-notice-btn" type="button"
+              class="text-xs font-semibold bg-amber-900 hover:bg-amber-950 text-white px-3.5 py-2 rounded-lg cursor-pointer transition shrink-0 self-start sm:self-center">
+              Verstanden
             </button>
           </div>
 
@@ -936,9 +948,15 @@
     const adminPwInput = document.getElementById("admin-password");
     const adminPwErr = document.getElementById("admin-pw-error");
     const protectedArea = document.getElementById("protected-admin-area");
+    const loginNotice = document.getElementById("admin-login-notice");
+    const dismissLoginNoticeBtn = document.getElementById("dismiss-login-notice-btn");
     const protectedOut = document.getElementById("protected-output");
     const resetPwBtn = document.getElementById("reset-password-btn");
     const resetPwStatus = document.getElementById("reset-password-status");
+
+    dismissLoginNoticeBtn.addEventListener("click", () => {
+      loginNotice.classList.add("hidden");
+    });
 
     document.getElementById("unlock-admin-btn").addEventListener("click", async () => {
       const pw = adminPwInput.value;
@@ -954,6 +972,7 @@
           adminPwErr.textContent = "Falsches Kennwort.";
           adminPwErr.classList.remove("hidden");
           protectedArea.classList.add("hidden");
+          loginNotice.classList.add("hidden");
           lockScreen.classList.remove("hidden");
           return;
         }
@@ -965,6 +984,7 @@
         renderAdminDays();
         lockScreen.classList.add("hidden");
         protectedArea.classList.remove("hidden");
+        loginNotice.classList.remove("hidden");
         adminPwInput.value = "";
       } catch (err) {
         adminPwErr.textContent = "Verbindung zur Cloud Function fehlgeschlagen.";
@@ -975,6 +995,7 @@
     document.getElementById("lock-admin-btn").addEventListener("click", () => {
       savedAdminPw = "";
       protectedArea.classList.add("hidden");
+      loginNotice.classList.add("hidden");
       lockScreen.classList.remove("hidden");
       protectedOut.classList.add("hidden");
       adminPwInput.value = "";
