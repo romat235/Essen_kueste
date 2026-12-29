@@ -66,11 +66,11 @@
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
       <div class="mb-4">
         <h2 class="text-lg font-semibold text-slate-900">1. Deine Angaben eintragen (anonym)</h2>
-        <p class="text-xs text-slate-500">Andere können deinen Eintrag nicht einsehen.</p>
+        <p class="text-xs text-slate-500">Andere können deinen Eintrag nicht einsehen. Nach deinem Abreisedatum wird er automatisch gelöscht.</p>
       </div>
 
       <form id="pref-form" class="space-y-4">
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label for="allergies" class="block text-sm font-medium text-slate-700 mb-1">
               Allergien / Unverträglichkeiten
@@ -85,6 +85,29 @@
             </label>
             <input type="text" id="preferences" placeholder="z. B. vegan, No-Gos, Wünsche..."
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+
+          <div>
+            <label for="departure-date" class="block text-sm font-medium text-slate-700 mb-1">
+              Abreisedatum <span class="text-red-600">*</span>
+            </label>
+            <input type="date" id="departure-date" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white" />
+            <div class="mt-2">
+              <span class="block text-xs font-medium text-slate-600 mb-1">
+                Isst du am Abreisetag noch mit? <span class="text-red-600">*</span>
+              </span>
+              <div class="flex items-center gap-4 text-xs text-slate-700">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="eat-on-departure" value="yes" required class="accent-emerald-600" />
+                  Ja
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="eat-on-departure" value="no" required class="accent-emerald-600" />
+                  Nein
+                </label>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -191,7 +214,7 @@
             <div>
               <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / ersetzen</h3>
               <p class="text-xs text-amber-900/80">
-                Erstellt einen komplett neuen Plan unter Berücksichtigung aller gespeicherten Allergien, Vorlieben und der unten gesetzten Fleisch-Tage.
+                Erstellt einen komplett neuen Plan unter Berücksichtigung aller aktiven Allergien, Vorlieben und der unten gesetzten Fleisch-Tage.
               </p>
             </div>
             <button id="generate-btn" type="button"
@@ -299,7 +322,7 @@
   <!-- Firebase & App-Logik -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDnr2rbHkJNW6aYzUFvnylV63JfBNwQiP4",
@@ -315,6 +338,11 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
+    // Mindestdatum für Abreise = heute
+    const departureInput = document.getElementById("departure-date");
+    const todayIso = new Date().toISOString().split("T")[0];
+    departureInput.min = todayIso;
 
     const weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
     const meatSelection = new Set();
@@ -452,18 +480,42 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const depDate = departureInput.value;
+      if (!depDate) {
+        formStatus.textContent = "Bitte gib dein Abreisedatum an.";
+        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
+        return;
+      }
+
+      const eatChoice = document.querySelector('input[name="eat-on-departure"]:checked');
+      if (!eatChoice) {
+        formStatus.textContent = "Bitte wähle aus, ob du am Abreisetag noch mitisst.";
+        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
+        return;
+      }
+      const eatOnDeparture = eatChoice.value === "yes";
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Speichere...";
       formStatus.classList.add("hidden");
 
       try {
+        // Ablaufzeitpunkt: bei "Ja" Ende des Abreisetags, bei "Nein" Ende des Vortags
+        const expiresDate = new Date(`${depDate}T23:59:59`);
+        if (!eatOnDeparture) {
+          expiresDate.setDate(expiresDate.getDate() - 1);
+        }
+
         await addDoc(collection(db, "entries"), {
           allergies: document.getElementById("allergies").value.trim(),
           preferences: document.getElementById("preferences").value.trim(),
+          eatOnDeparture,
+          expiresAt: Timestamp.fromDate(expiresDate),
           createdAt: serverTimestamp()
         });
         form.reset();
-        formStatus.textContent = "✅ Danke! Deine Angaben wurden anonym und sicher gespeichert.";
+        departureInput.min = todayIso;
+        formStatus.textContent = "✅ Danke! Deine Angaben wurden anonym gespeichert und werden nach deiner Abreise automatisch gelöscht.";
         formStatus.className = "text-sm mt-2 text-emerald-700 font-medium";
       } catch (err) {
         console.error(err);
@@ -724,7 +776,7 @@
         });
         const data = await res.json();
         if (!data.entries || !data.entries.length) {
-          protectedOut.textContent = "Aktuell sind keine Einträge gespeichert.";
+          protectedOut.textContent = "Aktuell sind keine aktiven Einträge gespeichert.";
           return;
         }
         protectedOut.textContent = data.entries
@@ -760,7 +812,6 @@
       }
     });
 
-    // Wochenplan als PDF exportieren (nur Tab 1)
     document.getElementById("export-pdf-btn").addEventListener("click", () => {
       if (!currentPlan || !currentPlan.days || !currentPlan.days.length) {
         alert("Generiere zuerst einen Wochenplan, bevor du ihn als PDF exportierst.");
