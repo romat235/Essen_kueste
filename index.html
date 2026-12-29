@@ -189,6 +189,11 @@
       <!-- TAB 4: Verwaltung (komplett passwortgeschützt) -->
       <div id="tab-admin" class="p-6 hidden space-y-6">
 
+        <!-- Allgemeiner, dezenter Hinweis in der Verwaltung -->
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+          <strong class="font-semibold">Hinweis zur Nutzung:</strong> Das erneute Generieren oder Anpassen von Plänen nutzt KI- und Cloud-Kontingente. Übermäßiges Klicken kann Kosten verursachen und im Zweifel zu einem automatischen Stopp der Anwendung (Limit/Sperre) führen.
+        </div>
+
         <!-- Sperrbildschirm -->
         <div id="admin-lock-screen" class="max-w-xl mx-auto p-6 rounded-xl border border-slate-200 bg-slate-50 space-y-4">
           <div>
@@ -208,23 +213,14 @@
           </div>
           <p id="admin-pw-error" class="text-xs text-red-600 hidden"></p>
 
-          <!-- Dicker Kosten- & Missbrauchshinweis für Kennwort-Reset -->
-          <div class="p-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-950 space-y-3">
-            <div class="text-xs leading-relaxed">
-              <p class="font-extrabold uppercase tracking-wide text-red-700 text-sm">
-                ⚠️ ACHTUNG: Kennwort-Reset kann Kosten verursachen!
-              </p>
-              <p class="mt-1">
-                Das Generieren und Versenden eines neuen Kennworts an <strong>robin@mathusek.eu</strong> löst Server- und E-Mail-Aufrufe aus und kann <strong>Kosten verursachen</strong>.
-                <strong>Übermäßiges Anklicken unbedingt vermeiden!</strong> Limit: maximal <strong>1× pro Woche</strong>.
-              </p>
-            </div>
+          <div class="pt-2 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <span class="text-xs text-slate-500">Kennwort vergessen?</span>
             <button id="reset-password-btn" type="button"
-              class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer transition">
-              Neues Kennwort generieren &amp; per E-Mail senden
+              class="text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer transition self-start sm:self-auto">
+              Neues Kennwort anfordern
             </button>
-            <p id="reset-password-status" class="text-xs hidden font-medium"></p>
           </div>
+          <p id="reset-password-status" class="text-xs hidden font-medium"></p>
         </div>
 
         <!-- Gesamter geschützter Verwaltungsbereich -->
@@ -986,7 +982,7 @@
 
     resetPwBtn.addEventListener("click", () => {
       resetPwStatus.classList.remove("hidden");
-      resetPwStatus.className = "text-xs font-semibold text-amber-800";
+      resetPwStatus.className = "text-xs font-medium text-amber-800";
       resetPwStatus.textContent = "Diese Funktion steht noch nicht zur Verfügung.";
     });
 
@@ -1129,4 +1125,4 @@
     loadInitialData();
   </script>
 </body>
-</html>v
+</html>
