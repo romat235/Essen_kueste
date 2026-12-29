@@ -30,7 +30,7 @@
         </p>
       </div>
       <div class="text-xs font-medium text-slate-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0 self-start sm:self-auto">
-        Aktuell für <span id="header-people" class="text-white font-semibold">20</span> Personen
+        Aktuell für <span id="header-people" class="text-white font-semibold">–</span> Personen
       </div>
     </div>
   </header>
@@ -45,14 +45,13 @@
       </div>
 
       <form id="pref-form" class="space-y-4">
-        <!-- Pflichtauswahl: Ernährung -->
         <div>
           <span class="block text-sm font-medium text-slate-700 mb-2">
             Deine Ernährung <span class="text-red-600">*</span>
           </span>
           <div class="grid grid-cols-3 gap-3">
-            <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 transition">
-              <input type="radio" name="diet" value="vegan" required class="accent-emerald-600" />
+            <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50 has-[:checked]:text-teal-800 transition">
+              <input type="radio" name="diet" value="vegan" required class="accent-teal-600" />
               Vegan
             </label>
             <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 transition">
@@ -130,9 +129,9 @@
         <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-semibold text-slate-900">
-              Wochenplan (Mittagessen für <span id="label-people">20</span> Personen)
+              Wochenplan (Mittagessen für <span id="label-people">–</span> Personen)
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Überwiegend vegetarisch, schnell, günstig & mit ausgewogenen Aromen.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Geräteübergreifend gespeichert – automatisch abgestimmt auf alle eingetragenen Personen.</p>
           </div>
           <button id="export-pdf-btn" type="button"
             class="print-hidden bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition cursor-pointer shrink-0 self-start sm:self-auto">
@@ -143,12 +142,12 @@
         <div class="print-hidden mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
           <strong class="text-slate-800">So erstellt die KI den Plan:</strong>
           Alle aktiven, anonymen Einträge (Vegan/Vegetarisch/Fleisch, Allergien & Vorlieben) werden mit den
-          <strong>DGE-Empfehlungen</strong> für aktive Erwachsene kombiniert – mit Fokus auf eine ausgewogene
-          Makronährstoffverteilung, Vitamine und Mineralstoffe. Alle Zutaten für Zusatz-/Anpassungsoptionen landen direkt auf der Einkaufsliste.
+          <strong>DGE-Empfehlungen</strong> kombiniert. Sind alle Personen vegan, wird der komplette Plan zu 100 % vegan erstellt.
+          Alle Zutaten für Zusatzoptionen landen direkt auf der Einkaufsliste.
         </div>
 
         <div id="plan-days" class="space-y-4">
-          <p class="text-sm text-slate-500 italic">Noch kein Wochenplan geladen. Einen neuen Plan kannst du im Tab „Verwaltung“ generieren.</p>
+          <p class="text-sm text-slate-500 italic">Lade gespeicherten Wochenplan...</p>
         </div>
       </div>
 
@@ -157,11 +156,11 @@
         <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
           <div>
             <h2 class="text-lg font-semibold text-slate-900">
-              Einkaufsliste (<span id="label-people-list">20</span> Personen)
+              Einkaufsliste (<span id="label-people-list">–</span> Personen)
             </h2>
             <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – inkl. aller veganen/vegetarischen Zusatzoptionen.</p>
           </div>
-          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">Live skaliert</span>
+          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">Geräteübergreifend</span>
         </div>
         <div id="shopping-list" class="space-y-5">
           <p class="text-sm text-slate-500 italic">Generiere zuerst einen Wochenplan im Tab „Verwaltung“, damit hier die Einkaufsliste erscheint.</p>
@@ -171,9 +170,19 @@
       <!-- TAB 3: Kochanleitung -->
       <div id="tab-cook" class="p-6 hidden">
         <div class="mb-4">
-          <h2 class="text-lg font-semibold text-slate-900">Kochanleitung (<span id="label-people-cook">20</span> Personen)</h2>
+          <h2 class="text-lg font-semibold text-slate-900">Kochanleitung (<span id="label-people-cook">–</span> Personen)</h2>
           <p class="text-xs text-slate-500">Klicke auf einen Wochentag, um die Schritt-für-Schritt-Anleitung aufzuklappen.</p>
         </div>
+
+        <!-- Gut sichtbarer KI-Foto-Tipp -->
+        <div class="mb-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-sky-900 flex items-start gap-3">
+          <span class="text-xl leading-none">📸</span>
+          <div>
+            <strong class="block text-sky-950">Tipp für noch einfacheres Kochen:</strong>
+            Fotografiere dieses Rezept mit deiner KI, um noch einfachere und bessere Anleitungen zu kriegen!
+          </div>
+        </div>
+
         <div id="cooking-instructions" class="space-y-3">
           <p class="text-sm text-slate-500 italic">Generiere zuerst einen Wochenplan im Tab „Verwaltung“, damit hier die Kochanleitungen erscheinen.</p>
         </div>
@@ -263,7 +272,7 @@
             <div class="p-4 rounded-xl border border-red-200 bg-red-50/60 space-y-3">
               <div>
                 <h4 class="text-xs font-semibold text-red-900">Datenbank & KI-Verlauf zurücksetzen</h4>
-                <p class="text-[11px] text-red-800/80">Wähle aus, ob nur die gespeicherten Einträge aus der Tabelle oder wirklich alles (inkl. aktuellem Plan, Einkaufsliste, Kochanleitungen, Korrekturen & Eingaben) gelöscht werden soll.</p>
+                <p class="text-[11px] text-red-800/80">Wähle aus, ob nur die gespeicherten Einträge aus der Tabelle oder wirklich alles (inkl. gespeichertem Plan, Einkaufsliste, Kochanleitungen, Korrekturen & Eingaben) gelöscht werden soll.</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button id="open-reset-db-btn" type="button"
@@ -286,7 +295,7 @@
             <div>
               <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / Mengen aktualisieren</h3>
               <p class="text-xs text-amber-900/80">
-                Nutzt die aktive Personenzahl (inkl. Korrektur) und alle aktiven Allergien, Vorlieben und Fleisch-Tage.
+                Nutzt die echte aktive Personenzahl (inkl. Admin-Korrektur) und speichert das Ergebnis geräteübergreifend.
               </p>
             </div>
             <div class="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -302,7 +311,7 @@
           </div>
           <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
             <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
-            <p class="text-xs">Die KI verarbeitet die Anfrage...</p>
+            <p class="text-xs">Die KI verarbeitet die Anfrage und speichert den Plan...</p>
           </div>
           <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
         </div>
@@ -321,7 +330,7 @@
 
   </main>
 
-  <!-- Modal: Reset (dynamisch für beide Lösch-Modi) -->
+  <!-- Modal: Reset -->
   <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
       <h3 id="reset-modal-title" class="text-lg font-bold text-slate-900">Wirklich löschen?</h3>
@@ -366,7 +375,7 @@
     const weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
     const meatSelection = new Set();
     let currentPlan = null;
-    let basePeopleCount = 20;
+    let basePeopleCount = 0;
 
     let weeklyStats = [
       { weekIndex: 0, label: "Woche 1", vegan: 0, vegetarian: 0, meat: 0, total: 0 },
@@ -395,14 +404,17 @@
 
     function getPeopleCount() {
       const dc = getActiveDietCounts();
-      return dc.total > 0 ? dc.total : 20;
+      if (dc.total > 0) return dc.total;
+      if (basePeopleCount > 0) return basePeopleCount;
+      return 0;
     }
 
     function updatePeopleLabels(val) {
-      document.getElementById("header-people").textContent = val;
-      document.getElementById("label-people").textContent = val;
-      document.getElementById("label-people-list").textContent = val;
-      document.getElementById("label-people-cook").textContent = val;
+      const display = val > 0 ? String(val) : "0";
+      document.getElementById("header-people").textContent = display;
+      document.getElementById("label-people").textContent = display;
+      document.getElementById("label-people-list").textContent = display;
+      document.getElementById("label-people-cook").textContent = display;
     }
 
     function renderWeeklyStats() {
@@ -471,7 +483,7 @@
     }
 
     function scaleText(text, factor) {
-      if (!text || factor === 1) return text;
+      if (!text || !factor || factor === 1) return text;
       return text.replace(/^\s*(\d+(?:[.,]\d+)?)/, (match, numStr) => {
         const val = parseFloat(numStr.replace(",", "."));
         if (isNaN(val)) return match;
@@ -601,6 +613,7 @@
         departureInput.min = todayIso;
         formStatus.textContent = "✅ Danke! Deine Angaben wurden anonym gespeichert und werden nach deiner Abreise automatisch gelöscht.";
         formStatus.className = "text-sm mt-2 text-emerald-700 font-medium";
+        await loadInitialData();
       } catch (err) {
         console.error(err);
         formStatus.textContent = "❌ Fehler beim Speichern. Bitte prüfe die Firestore-Regeln oder versuche es später erneut.";
@@ -624,10 +637,10 @@
       resetMode = mode;
       if (mode === "resetAll") {
         resetModalTitle.textContent = "Wirklich ALLES löschen?";
-        resetModalDesc.innerHTML = "Dadurch werden <strong>alle gespeicherten Datenbank-Einträge</strong> sowie der <strong>aktuelle Wochenplan, die Einkaufsliste, Kochanleitungen, Korrekturzahlen, Fleisch-Auswahl und alle Eingaben</strong> vollständig gelöscht.";
+        resetModalDesc.innerHTML = "Dadurch werden <strong>alle gespeicherten Datenbank-Einträge</strong> sowie der <strong>geräteübergreifend gespeicherte Wochenplan, die Einkaufsliste, Kochanleitungen, Korrekturzahlen, Fleisch-Auswahl und alle Eingaben</strong> vollständig gelöscht.";
       } else {
         resetModalTitle.textContent = "Datensätze aus der Tabelle löschen?";
-        resetModalDesc.innerHTML = "Dadurch werden <strong>alle anonymen Einträge aus der Firestore-Tabelle</strong> unwiderruflich gelöscht. Der aktuell angezeigte Wochenplan bleibt bis zur nächsten Generierung bestehen.";
+        resetModalDesc.innerHTML = "Dadurch werden <strong>alle anonymen Einträge aus der Firestore-Tabelle</strong> unwiderruflich gelöscht. Der aktuell gespeicherte Wochenplan bleibt bis zur nächsten Generierung bestehen.";
       }
       resetInput.value = "";
       confirmResetBtn.disabled = true;
@@ -661,6 +674,7 @@
 
         if (resetMode === "resetAll") {
           currentPlan = null;
+          basePeopleCount = 0;
           meatSelection.clear();
           corrections = [
             { vegan: 0, vegetarian: 0, meat: 0 },
@@ -697,20 +711,32 @@
       const cookContainer = document.getElementById("cooking-instructions");
       if (!currentPlan || !currentPlan.days) return;
 
-      const factor = getPeopleCount() / basePeopleCount;
+      const dc = getActiveDietCounts();
+      const activePeople = getPeopleCount();
+      const factor = basePeopleCount > 0 && activePeople > 0 ? activePeople / basePeopleCount : 1;
+      const isAllVegan = dc.vegan > 0 && dc.vegetarian === 0 && dc.meat === 0;
+      const isNoMeat = dc.total > 0 && dc.meat === 0;
+
+      updatePeopleLabels(activePeople);
       container.innerHTML = "";
       listContainer.innerHTML = "";
       cookContainer.innerHTML = "";
 
       currentPlan.days.forEach((item) => {
-        const isMeat = meatSelection.has(item.day) || !!item.isMeat;
+        const isMeat = (isAllVegan || isNoMeat) ? false : (meatSelection.has(item.day) || !!item.isMeat);
+        const isVegan = isAllVegan || !!item.isVegan;
+        const badgeClass = isMeat
+          ? "bg-rose-100 text-rose-800"
+          : (isVegan ? "bg-teal-100 text-teal-800" : "bg-emerald-100 text-emerald-800");
+        const badgeText = isMeat ? "Mit Fleisch" : (isVegan ? "Vegan" : "Vegetarisch");
+
         const card = document.createElement("div");
         card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/70";
         card.innerHTML = `
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">${item.day}</span>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isMeat ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
-              ${isMeat ? 'Mit Fleisch' : 'Vegetarisch'}
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${badgeClass}">
+              ${badgeText}
             </span>
           </div>
           <h3 class="text-base font-semibold text-slate-900 mt-1">${item.title}</h3>
@@ -729,10 +755,16 @@
         const ingHtml = (item.ingredients || []).map((ing) => `<li>${scaleText(ing, factor)}</li>`).join("");
         details.innerHTML = `
           <summary class="px-4 py-3 font-semibold text-sm text-slate-900 cursor-pointer flex items-center justify-between list-none">
-            <span><span class="text-emerald-700 mr-2">${item.day}:</span> ${item.title}</span>
+            <span>
+              <span class="text-emerald-700 mr-2">${item.day}:</span> ${item.title}
+              <span class="ml-2 text-[10px] font-medium px-1.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+            </span>
             <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
           </summary>
           <div class="px-4 pb-4 pt-1 border-t border-slate-200 space-y-3 text-sm text-slate-700">
+            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900">
+              📸 <strong>Tipp:</strong> Fotografiere dieses Rezept mit deiner KI, um noch einfachere und bessere Anleitungen zu kriegen!
+            </div>
             ${ingHtml ? `<div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Zutaten</p><ul class="list-disc list-inside text-xs space-y-0.5">${ingHtml}</ul></div>` : ""}
             <div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Schritt-für-Schritt</p><ol class="list-decimal list-inside space-y-1.5 text-sm">${stepsHtml}</ol></div>
           </div>
@@ -777,13 +809,18 @@
         return;
       }
 
+      const dc = getActiveDietCounts();
+      const people = getPeopleCount();
+      if (people < 1) {
+        planErr.textContent = "Es sind aktuell 0 Personen eingetragen. Bitte trage zuerst mindestens eine Person ein oder nutze im Admin-Bereich eine Korrekturzahl.";
+        planErr.classList.remove("hidden");
+        return;
+      }
+
       recalcBtn.disabled = true;
       genBtn.disabled = true;
       loading.classList.remove("hidden");
       planErr.classList.add("hidden");
-
-      const dc = getActiveDietCounts();
-      const people = dc.total > 0 ? dc.total : 20;
 
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
@@ -812,14 +849,18 @@
     });
 
     genBtn.addEventListener("click", async () => {
-      if (currentPlan && !confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden komplett ersetzt. Wirklich neu generieren?")) return;
+      const dc = getActiveDietCounts();
+      const people = getPeopleCount();
+      if (people < 1) {
+        planErr.textContent = "Es sind aktuell 0 Personen eingetragen. Bitte trage zuerst mindestens eine Person ein oder nutze im Admin-Bereich eine Korrekturzahl.";
+        planErr.classList.remove("hidden");
+        return;
+      }
+      if (currentPlan && !confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden für alle Geräte komplett ersetzt. Wirklich neu generieren?")) return;
       genBtn.disabled = true;
       recalcBtn.disabled = true;
       loading.classList.remove("hidden");
       planErr.classList.add("hidden");
-
-      const dc = getActiveDietCounts();
-      const people = dc.total > 0 ? dc.total : 20;
 
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
@@ -848,10 +889,10 @@
 
     async function swapDay(index, btn) {
       const targetDay = currentPlan.days[index];
+      const dc = getActiveDietCounts();
+      const people = getPeopleCount() || 1;
       btn.disabled = true;
       btn.textContent = "Lädt...";
-      const dc = getActiveDietCounts();
-      const people = dc.total > 0 ? dc.total : 20;
 
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
@@ -983,7 +1024,7 @@
       protectedOut.textContent = "Die KI überarbeitet Wochenplan, Einkaufsliste und Kochanleitungen...";
 
       const dc = getActiveDietCounts();
-      const people = dc.total > 0 ? dc.total : 20;
+      const people = getPeopleCount() || 1;
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
           method: "POST",
@@ -1003,7 +1044,7 @@
         basePeopleCount = people;
         renderPlan();
         modifyInput.value = "";
-        protectedOut.textContent = "✅ Wochenplan, Einkaufsliste und Kochanleitungen wurden aktualisiert (Datenbank-Einträge blieben unverändert).";
+        protectedOut.textContent = "✅ Wochenplan, Einkaufsliste und Kochanleitungen wurden aktualisiert und geräteübergreifend gespeichert.";
       } catch (err) {
         protectedOut.textContent = "❌ Fehler beim Anpassen des Plans.";
       } finally {
@@ -1020,7 +1061,39 @@
       window.print();
     });
 
-    renderAdminDays();
+    // Beim Start: gespeicherten Wochenplan + echte Personenanzahl geräteübergreifend aus Firestore laden
+    async function loadInitialData() {
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "getCurrentPlan" })
+        });
+        if (!res.ok) throw new Error("Serverfehler");
+        const data = await res.json();
+        if (Array.isArray(data.weeklyStats)) {
+          weeklyStats = data.weeklyStats;
+        }
+        if (Array.isArray(data.meatDays)) {
+          meatSelection.clear();
+          data.meatDays.forEach((d) => meatSelection.add(d));
+        }
+        if (data.plan && Array.isArray(data.plan.days) && data.plan.days.length) {
+          currentPlan = data.plan;
+          basePeopleCount = Number(data.basePeopleCount) || getActiveDietCounts().total || 1;
+          renderPlan();
+        } else {
+          document.getElementById("plan-days").innerHTML = '<p class="text-sm text-slate-500 italic">Noch kein Wochenplan geladen. Einen neuen Plan kannst du im Tab „Verwaltung“ generieren.</p>';
+          renderAdminDays();
+        }
+        updatePeopleLabels(getPeopleCount());
+      } catch (err) {
+        document.getElementById("plan-days").innerHTML = '<p class="text-sm text-slate-500 italic">Noch kein Wochenplan geladen. Einen neuen Plan kannst du im Tab „Verwaltung“ generieren.</p>';
+        renderAdminDays();
+      }
+    }
+
+    loadInitialData();
   </script>
 </body>
 </html>
