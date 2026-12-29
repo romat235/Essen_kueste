@@ -780,7 +780,7 @@
           return;
         }
         protectedOut.textContent = data.entries
-          .map((e, i) => `${i + 1}. Allergien: ${e.allergies} | Vorlieben: ${e.preferences}`)
+          .map((e, i) => `${i + 1}. Allergien: ${e.allergies} | Vorlieben: ${e.preferences} | Abreise: ${e.departureDate} (isst mit: ${e.eatOnDeparture})`)
           .join("\n");
       } catch (err) {
         protectedOut.textContent = "Fehler beim Laden der Einträge.";
