@@ -7,39 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @media print {
-      body {
-        background: #ffffff !important;
-      }
-      header,
-      main > section:first-of-type,
-      .tab-btn,
-      #tab-list,
-      #tab-cook,
-      #tab-admin,
-      #reset-modal,
-      #export-pdf-btn,
-      .print-hidden {
+      body { background: #ffffff !important; }
+      header, main > section:first-of-type, .tab-btn, #tab-list, #tab-cook, #tab-admin, #reset-modal, #export-pdf-btn, .print-hidden {
         display: none !important;
       }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      main > section:nth-of-type(2) {
-        border: none !important;
-        box-shadow: none !important;
-      }
-      #tab-plan {
-        display: block !important;
-        padding: 0 !important;
-      }
-      #plan-days > div {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        border: 1px solid #cbd5e1 !important;
-        background: #f8fafc !important;
-      }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      main > section:nth-of-type(2) { border: none !important; box-shadow: none !important; }
+      #tab-plan { display: block !important; padding: 0 !important; }
+      #plan-days > div { break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #f8fafc !important; }
     }
   </style>
 </head>
@@ -70,6 +45,27 @@
       </div>
 
       <form id="pref-form" class="space-y-4">
+        <!-- Pflichtauswahl: Ernährung -->
+        <div>
+          <span class="block text-sm font-medium text-slate-700 mb-2">
+            Deine Ernährung <span class="text-red-600">*</span>
+          </span>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 transition">
+              <input type="radio" name="diet" value="vegan" required class="accent-emerald-600" />
+              Vegan
+            </label>
+            <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-800 transition">
+              <input type="radio" name="diet" value="vegetarian" required class="accent-emerald-600" />
+              Vegetarisch
+            </label>
+            <label class="flex items-center justify-center gap-2 border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-50 has-[:checked]:border-rose-600 has-[:checked]:bg-rose-50 has-[:checked]:text-rose-800 transition">
+              <input type="radio" name="diet" value="meat" required class="accent-rose-600" />
+              Esse Fleisch
+            </label>
+          </div>
+        </div>
+
         <div class="grid sm:grid-cols-3 gap-4">
           <div>
             <label for="allergies" class="block text-sm font-medium text-slate-700 mb-1">
@@ -83,7 +79,7 @@
             <label for="preferences" class="block text-sm font-medium text-slate-700 mb-1">
               Essensvorlieben / No-Gos
             </label>
-            <input type="text" id="preferences" placeholder="z. B. vegan, No-Gos, Wünsche..."
+            <input type="text" id="preferences" placeholder="z. B. No-Gos, Wünsche..."
               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
           </div>
 
@@ -120,37 +116,23 @@
       </form>
     </section>
 
-    <!-- 2. Tabs: Wochenplan, Einkaufsliste, Kochanleitung, Verwaltung -->
+    <!-- 2. Tabs -->
     <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="flex border-b border-slate-200 bg-slate-100/70 overflow-x-auto">
-        <button data-tab="plan"
-          class="tab-btn flex-1 min-w-[100px] py-3.5 px-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white cursor-pointer whitespace-nowrap">
-          Wochenplan
-        </button>
-        <button data-tab="list"
-          class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
-          Einkaufsliste
-        </button>
-        <button data-tab="cook"
-          class="tab-btn flex-1 min-w-[120px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
-          Kochanleitung
-        </button>
-        <button data-tab="admin"
-          class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">
-          Verwaltung
-        </button>
+        <button data-tab="plan" class="tab-btn flex-1 min-w-[100px] py-3.5 px-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-700 bg-white cursor-pointer whitespace-nowrap">Wochenplan</button>
+        <button data-tab="list" class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">Einkaufsliste</button>
+        <button data-tab="cook" class="tab-btn flex-1 min-w-[120px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">Kochanleitung</button>
+        <button data-tab="admin" class="tab-btn flex-1 min-w-[110px] py-3.5 px-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer whitespace-nowrap">Verwaltung</button>
       </div>
 
-      <!-- TAB 1: Wochenplan (reine Leseansicht) -->
+      <!-- TAB 1: Wochenplan -->
       <div id="tab-plan" class="p-6">
         <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-semibold text-slate-900">
               Wochenplan (Mittagessen für <span id="label-people">20</span> Personen)
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Überwiegend vegetarisch, schnell, günstig & mit ausgewogenen Aromen.
-            </p>
+            <p class="text-xs text-slate-500 mt-0.5">Überwiegend vegetarisch, schnell, günstig & mit ausgewogenen Aromen.</p>
           </div>
           <button id="export-pdf-btn" type="button"
             class="print-hidden bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition cursor-pointer shrink-0 self-start sm:self-auto">
@@ -158,14 +140,11 @@
           </button>
         </div>
 
-        <!-- Kleiner Erklärtext zur KI-Auswahl -->
         <div class="print-hidden mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
           <strong class="text-slate-800">So erstellt die KI den Plan:</strong>
-          Alle aktiven, anonymen Einträge (Allergien, Unverträglichkeiten & Vorlieben) werden mit den
+          Alle aktiven, anonymen Einträge (Vegan/Vegetarisch/Fleisch, Allergien & Vorlieben) werden mit den
           <strong>DGE-Empfehlungen</strong> für aktive Erwachsene kombiniert – mit Fokus auf eine ausgewogene
-          Makronährstoffverteilung, Vitamine und Mineralstoffe, damit alle konzentriert und körperlich fit bleiben
-          und sich nach dem Essen nicht schlapp fühlen. Betreffen starke Einschränkungen nur wenige Einträge,
-          bleibt das Hauptgericht für die Gruppe einfach und bezahlbar und erhält einen kurzen, anonymen Anpassungsvorschlag.
+          Makronährstoffverteilung, Vitamine und Mineralstoffe. Alle Zutaten für Zusatz-/Anpassungsoptionen landen direkt auf der Einkaufsliste.
         </div>
 
         <div id="plan-days" class="space-y-4">
@@ -173,25 +152,23 @@
         </div>
       </div>
 
-      <!-- TAB 2: Einkaufsliste (nach Supermarktabteilung & live skaliert) -->
+      <!-- TAB 2: Einkaufsliste -->
       <div id="tab-list" class="p-6 hidden">
         <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
           <div>
             <h2 class="text-lg font-semibold text-slate-900">
               Einkaufsliste (<span id="label-people-list">20</span> Personen)
             </h2>
-            <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – zum Abhaken einfach anklicken.</p>
+            <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – inkl. aller veganen/vegetarischen Zusatzoptionen.</p>
           </div>
-          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
-            Live skaliert
-          </span>
+          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">Live skaliert</span>
         </div>
         <div id="shopping-list" class="space-y-5">
           <p class="text-sm text-slate-500 italic">Generiere zuerst einen Wochenplan im Tab „Verwaltung“, damit hier die Einkaufsliste erscheint.</p>
         </div>
       </div>
 
-      <!-- TAB 3: Kochanleitung (live skaliert) -->
+      <!-- TAB 3: Kochanleitung -->
       <div id="tab-cook" class="p-6 hidden">
         <div class="mb-4">
           <h2 class="text-lg font-semibold text-slate-900">Kochanleitung (<span id="label-people-cook">20</span> Personen)</h2>
@@ -202,59 +179,14 @@
         </div>
       </div>
 
-      <!-- TAB 4: Verwaltung (Personenzahl, Fleisch, Tauschen, Generieren, Geschützter Bereich, Reset) -->
+      <!-- TAB 4: Verwaltung -->
       <div id="tab-admin" class="p-6 hidden space-y-6">
 
-        <!-- Personenzahl -->
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h3 class="text-sm font-semibold text-slate-900">Personenzahl</h3>
-            <p class="text-xs text-slate-500">Mengen in Einkaufsliste und Kochanleitung werden automatisch live umgerechnet.</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <label for="people-count" class="text-xs font-medium text-slate-600">Personen:</label>
-            <input type="number" id="people-count" min="1" max="100" value="20"
-              class="w-20 bg-white text-slate-900 text-center font-semibold rounded-lg border border-slate-300 px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-          </div>
-        </div>
-
-        <!-- Wochenplan generieren -->
-        <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / ersetzen</h3>
-              <p class="text-xs text-amber-900/80">
-                Erstellt einen komplett neuen Plan unter Berücksichtigung aller aktiven Allergien, Vorlieben und der unten gesetzten Fleisch-Tage.
-              </p>
-            </div>
-            <button id="generate-btn" type="button"
-              class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition shrink-0 cursor-pointer text-sm">
-              Neuen Wochenplan generieren
-            </button>
-          </div>
-
-          <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
-            <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
-            <p class="text-xs">Die KI erstellt den Wochenplan, die Einkaufsliste und die Kochanleitungen...</p>
-          </div>
-
-          <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
-        </div>
-
-        <!-- Wochentage verwalten (Fleisch-Auswahl & einzeln tauschen) -->
-        <div class="space-y-2.5">
-          <div>
-            <h3 class="text-sm font-semibold text-slate-900">Tage einzeln steuern (Fleisch & Tauschen)</h3>
-            <p class="text-xs text-slate-500">Wähle hier die Tage mit Fleisch aus oder tausche ein einzelnes Gericht gezielt aus.</p>
-          </div>
-          <div id="admin-days" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden"></div>
-        </div>
-
-        <!-- Passwortgeschützter Bereich: Einträge, KI-Begründung & Plan-Änderung per Freitext -->
+        <!-- Passwortgeschützter Bereich (jetzt inkl. 3-Wochen-Personenzahl & Korrektur!) -->
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h3 class="text-sm font-semibold text-slate-900">Geschützter Bereich (Einblick, KI-Erklärung & Plan anpassen)</h3>
+              <h3 class="text-sm font-semibold text-slate-900">Geschützter Admin-Bereich (Personenzahl, Einträge & KI-Steuerung)</h3>
               <p class="text-xs text-slate-500">Nur mit Admin-Kennwort abrufbar.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -270,6 +202,36 @@
           <p id="admin-pw-error" class="text-xs text-red-600 hidden"></p>
 
           <div id="protected-admin-area" class="hidden pt-3 border-t border-slate-200 space-y-4">
+
+            <!-- 3-Wochen-Übersicht & Korrekturzahlen -->
+            <div class="p-3.5 bg-white border border-slate-200 rounded-lg space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <div>
+                  <h4 class="text-xs font-semibold text-slate-900">Personenzahl der nächsten 3 Wochen (inkl. Korrektur)</h4>
+                  <p class="text-[11px] text-slate-500">Die Korrekturzahl (+ / -) wird auf die ermittelte Zahl aufaddiert und fließt in den Wochenplan & die Einkaufsliste ein.</p>
+                </div>
+                <select id="active-week-select" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                  <option value="0">Woche 1 aktiv</option>
+                  <option value="1">Woche 2 aktiv</option>
+                  <option value="2">Woche 3 aktiv</option>
+                </select>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                      <th class="py-1.5 pr-2 font-semibold">Woche</th>
+                      <th class="py-1.5 px-2 font-semibold text-center">Vegan</th>
+                      <th class="py-1.5 px-2 font-semibold text-center">Vegetarisch</th>
+                      <th class="py-1.5 px-2 font-semibold text-center">Esse Fleisch</th>
+                      <th class="py-1.5 pl-2 font-semibold text-center">Gesamt</th>
+                    </tr>
+                  </thead>
+                  <tbody id="weekly-stats-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
             <div class="flex flex-wrap gap-2">
               <button id="show-entries-btn" type="button"
                 class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
@@ -299,11 +261,41 @@
           </div>
         </div>
 
+        <!-- Wochenplan generieren -->
+        <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / ersetzen</h3>
+              <p class="text-xs text-amber-900/80">
+                Nutzt die aktive Personenzahl (inkl. Korrektur) und alle aktiven Allergien, Vorlieben und Fleisch-Tage.
+              </p>
+            </div>
+            <button id="generate-btn" type="button"
+              class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition shrink-0 cursor-pointer text-sm">
+              Neuen Wochenplan generieren
+            </button>
+          </div>
+          <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
+            <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
+            <p class="text-xs">Die KI erstellt den Wochenplan, die Einkaufsliste und die Kochanleitungen...</p>
+          </div>
+          <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
+        </div>
+
+        <!-- Wochentage verwalten -->
+        <div class="space-y-2.5">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Tage einzeln steuern (Fleisch & Tauschen)</h3>
+            <p class="text-xs text-slate-500">Wähle hier die Tage mit Fleisch aus oder tausche ein einzelnes Gericht gezielt aus.</p>
+          </div>
+          <div id="admin-days" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden"></div>
+        </div>
+
         <!-- Einträge zurücksetzen -->
         <div class="p-4 rounded-xl border border-red-200 bg-red-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h3 class="text-sm font-semibold text-red-900">Datenbank zurücksetzen</h3>
-            <p class="text-xs text-red-800/80">Löscht alle bisher anonym gespeicherten Allergien und Vorlieben unwiderruflich (z. B. für eine neue Gruppe).</p>
+            <p class="text-xs text-red-800/80">Löscht alle bisher anonym gespeicherten Einträge unwiderruflich.</p>
           </div>
           <button id="open-reset-btn" type="button"
             class="text-xs font-medium text-red-700 bg-white hover:bg-red-50 border border-red-300 px-4 py-2 rounded-lg transition cursor-pointer shrink-0">
@@ -316,30 +308,20 @@
 
   </main>
 
-  <!-- Modal: Reset mit doppelter Bestätigung -->
+  <!-- Modal: Reset -->
   <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
       <h3 class="text-lg font-bold text-slate-900">Alle Einträge wirklich löschen?</h3>
-      <p class="text-sm text-slate-600">
-        Dadurch werden <strong>alle bisher gespeicherten Allergien und Vorlieben</strong> unwiderruflich gelöscht (z. B. für eine neue Gruppe).
-      </p>
+      <p class="text-sm text-slate-600">Dadurch werden <strong>alle gespeicherten Einträge</strong> unwiderruflich gelöscht.</p>
       <div>
-        <label for="reset-confirm-input" class="block text-xs font-medium text-slate-700 mb-1">
-          Tippe zur Bestätigung <strong>LÖSCHEN</strong> ein:
-        </label>
+        <label for="reset-confirm-input" class="block text-xs font-medium text-slate-700 mb-1">Tippe zur Bestätigung <strong>LÖSCHEN</strong> ein:</label>
         <input type="text" id="reset-confirm-input" autocomplete="off" placeholder="LÖSCHEN"
           class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500" />
       </div>
       <p id="reset-status" class="text-xs hidden"></p>
       <div class="flex justify-end gap-2 pt-2">
-        <button id="cancel-reset-btn" type="button"
-          class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">
-          Abbrechen
-        </button>
-        <button id="confirm-reset-btn" type="button" disabled
-          class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer">
-          Endgültig löschen
-        </button>
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Abbrechen</button>
+        <button id="confirm-reset-btn" type="button" disabled class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg cursor-pointer">Endgültig löschen</button>
       </div>
     </div>
   </div>
@@ -364,7 +346,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Mindestdatum für Abreise = heute
     const departureInput = document.getElementById("departure-date");
     const todayIso = new Date().toISOString().split("T")[0];
     departureInput.min = todayIso;
@@ -373,6 +354,104 @@
     const meatSelection = new Set();
     let currentPlan = null;
     let basePeopleCount = 20;
+
+    // 3-Wochen-Statistik + Admin-Korrekturen
+    let weeklyStats = [
+      { weekIndex: 0, label: "Woche 1", vegan: 0, vegetarian: 0, meat: 0, total: 0 },
+      { weekIndex: 1, label: "Woche 2", vegan: 0, vegetarian: 0, meat: 0, total: 0 },
+      { weekIndex: 2, label: "Woche 3", vegan: 0, vegetarian: 0, meat: 0, total: 0 },
+    ];
+    const corrections = [
+      { vegan: 0, vegetarian: 0, meat: 0 },
+      { vegan: 0, vegetarian: 0, meat: 0 },
+      { vegan: 0, vegetarian: 0, meat: 0 },
+    ];
+
+    function getActiveWeekIndex() {
+      return Number(document.getElementById("active-week-select").value) || 0;
+    }
+
+    function getActiveDietCounts() {
+      const idx = getActiveWeekIndex();
+      const s = weeklyStats[idx] || { vegan: 0, vegetarian: 0, meat: 0 };
+      const c = corrections[idx] || { vegan: 0, vegetarian: 0, meat: 0 };
+      const vegan = Math.max(0, s.vegan + c.vegan);
+      const vegetarian = Math.max(0, s.vegetarian + c.vegetarian);
+      const meat = Math.max(0, s.meat + c.meat);
+      return { vegan, vegetarian, meat, total: vegan + vegetarian + meat };
+    }
+
+    function getPeopleCount() {
+      const dc = getActiveDietCounts();
+      return dc.total > 0 ? dc.total : 20;
+    }
+
+    function updatePeopleLabels(val) {
+      document.getElementById("header-people").textContent = val;
+      document.getElementById("label-people").textContent = val;
+      document.getElementById("label-people-list").textContent = val;
+      document.getElementById("label-people-cook").textContent = val;
+    }
+
+    function renderWeeklyStats() {
+      const tbody = document.getElementById("weekly-stats-body");
+      tbody.innerHTML = "";
+      weeklyStats.forEach((w, idx) => {
+        const c = corrections[idx];
+        const vTotal = Math.max(0, w.vegan + c.vegan);
+        const vgTotal = Math.max(0, w.vegetarian + c.vegetarian);
+        const mTotal = Math.max(0, w.meat + c.meat);
+        const sumTotal = vTotal + vgTotal + mTotal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="py-2 pr-2 font-medium text-slate-800 whitespace-nowrap">${w.label}</td>
+          <td class="py-2 px-2 text-center">${vTotal} <span class="text-[10px] text-slate-400">(${w.vegan})</span></td>
+          <td class="py-2 px-2 text-center">${vgTotal} <span class="text-[10px] text-slate-400">(${w.vegetarian})</span></td>
+          <td class="py-2 px-2 text-center">${mTotal} <span class="text-[10px] text-slate-400">(${w.meat})</span></td>
+          <td class="py-2 pl-2 text-center font-bold text-emerald-700">${sumTotal}</td>
+        `;
+        tbody.appendChild(tr);
+
+        const trCorr = document.createElement("tr");
+        trCorr.className = "bg-slate-50/70";
+        trCorr.innerHTML = `
+          <td class="py-1.5 pr-2 text-[10px] text-slate-500">↳ Korrektur (+ / -)</td>
+          <td class="py-1.5 px-2 text-center">
+            <input type="number" data-week="${idx}" data-diet="vegan" value="${c.vegan}"
+              class="corr-input w-14 text-center border border-slate-300 rounded px-1 py-0.5 text-[11px] bg-white" />
+          </td>
+          <td class="py-1.5 px-2 text-center">
+            <input type="number" data-week="${idx}" data-diet="vegetarian" value="${c.vegetarian}"
+              class="corr-input w-14 text-center border border-slate-300 rounded px-1 py-0.5 text-[11px] bg-white" />
+          </td>
+          <td class="py-1.5 px-2 text-center">
+            <input type="number" data-week="${idx}" data-diet="meat" value="${c.meat}"
+              class="corr-input w-14 text-center border border-slate-300 rounded px-1 py-0.5 text-[11px] bg-white" />
+          </td>
+          <td class="py-1.5 pl-2 text-center text-[10px] text-slate-400">${c.vegan + c.vegetarian + c.meat >= 0 ? "+" : ""}${c.vegan + c.vegetarian + c.meat}</td>
+        `;
+        tbody.appendChild(trCorr);
+      });
+
+      document.querySelectorAll(".corr-input").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const w = Number(inp.dataset.week);
+          const d = inp.dataset.diet;
+          corrections[w][d] = Number(inp.value) || 0;
+          updatePeopleLabels(getPeopleCount());
+          renderWeeklyStats();
+          if (currentPlan) renderPlan();
+        });
+      });
+
+      updatePeopleLabels(getPeopleCount());
+    }
+
+    document.getElementById("active-week-select").addEventListener("change", () => {
+      updatePeopleLabels(getPeopleCount());
+      if (currentPlan) renderPlan();
+    });
 
     function formatNumber(n) {
       if (Number.isInteger(n)) return String(n);
@@ -390,50 +469,15 @@
 
     function getDepartment(item) {
       const s = item.toLowerCase();
-      if (/(hähnchen|pute|rind|schwein|lachs|fisch|thunfisch|garnelen|wurst|hack|fleisch|speck|schinken|filet)/.test(s)) {
-        return "Fleisch & Fisch";
-      }
-      if (/(milch|joghurt|quark|sahne|käse|mozzarella|feta|parmesan|butter|ei|eier|tofu|schmand|frischkäse|creme)/.test(s)) {
-        return "Kühlregal / Milchprodukte";
-      }
-      if (/(zwiebel|knoblauch|tomate|paprika|karotte|möhre|zucchini|gurke|brokkoli|spinat|salat|kartoffel|lauch|porree|pilz|champignon|zitrone|limette|ingwer|petersilie|basilikum|koriander|kohl|apfel|birne|avocado|kräuter)/.test(s)) {
-        return "Obst & Gemüse";
-      }
-      if (/(nudel|pasta|spaghetti|penne|reis|couscous|bulgur|linse|bohne|kichererbse|hafer|mehl|brot|brötchen|wrap|tortilla|dose|passiert|mais|pesto)/.test(s)) {
-        return "Trockenwaren & Hülsenfrüchte";
-      }
-      if (/(öl|olivenöl|rapsöl|essig|salz|pfeffer|paprikapulver|curry|kurkuma|kreuzkümmel|oregano|thymian|rosmarin|sojasauce|senf|honig|zucker|brühe|gewürz|chili|zimt)/.test(s)) {
-        return "Gewürze & Öle";
-      }
+      if (/(hähnchen|pute|rind|schwein|lachs|fisch|thunfisch|garnelen|wurst|hack|fleisch|speck|schinken|filet)/.test(s)) return "Fleisch & Fisch";
+      if (/(milch|joghurt|quark|sahne|käse|mozzarella|feta|parmesan|butter|ei|eier|tofu|schmand|frischkäse|creme|haferdrink|hafercuisine|soja)/.test(s)) return "Kühlregal / Milchprodukte";
+      if (/(zwiebel|knoblauch|tomate|paprika|karotte|möhre|zucchini|gurke|brokkoli|spinat|salat|kartoffel|lauch|porree|pilz|champignon|zitrone|limette|ingwer|petersilie|basilikum|koriander|kohl|apfel|birne|avocado|kräuter)/.test(s)) return "Obst & Gemüse";
+      if (/(nudel|pasta|spaghetti|penne|reis|couscous|bulgur|linse|bohne|kichererbse|hafer|mehl|brot|brötchen|wrap|tortilla|dose|passiert|mais|pesto)/.test(s)) return "Trockenwaren & Hülsenfrüchte";
+      if (/(öl|olivenöl|rapsöl|essig|salz|pfeffer|paprikapulver|curry|kurkuma|kreuzkümmel|oregano|thymian|rosmarin|sojasauce|senf|honig|zucker|brühe|gewürz|chili|zimt)/.test(s)) return "Gewürze & Öle";
       return "Sonstiges";
     }
 
-    const departmentOrder = [
-      "Obst & Gemüse",
-      "Kühlregal / Milchprodukte",
-      "Fleisch & Fisch",
-      "Trockenwaren & Hülsenfrüchte",
-      "Gewürze & Öle",
-      "Sonstiges"
-    ];
-
-    function getPeopleCount() {
-      const val = Number(document.getElementById("people-count").value);
-      return Math.max(1, Math.min(100, val || 20));
-    }
-
-    function updatePeopleLabels(val) {
-      document.getElementById("header-people").textContent = val;
-      document.getElementById("label-people").textContent = val;
-      document.getElementById("label-people-list").textContent = val;
-      document.getElementById("label-people-cook").textContent = val;
-    }
-
-    document.getElementById("people-count").addEventListener("input", () => {
-      const val = getPeopleCount();
-      updatePeopleLabels(val);
-      if (currentPlan) renderPlan();
-    });
+    const departmentOrder = ["Obst & Gemüse", "Kühlregal / Milchprodukte", "Fleisch & Fisch", "Trockenwaren & Hülsenfrüchte", "Gewürze & Öle", "Sonstiges"];
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -505,13 +549,18 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const dietChoice = document.querySelector('input[name="diet"]:checked');
+      if (!dietChoice) {
+        formStatus.textContent = "Bitte wähle aus, ob du Vegan, Vegetarisch oder Fleisch isst.";
+        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
+        return;
+      }
       const depDate = departureInput.value;
       if (!depDate) {
         formStatus.textContent = "Bitte gib dein Abreisedatum an.";
         formStatus.className = "text-sm mt-2 text-red-600 font-medium";
         return;
       }
-
       const eatChoice = document.querySelector('input[name="eat-on-departure"]:checked');
       if (!eatChoice) {
         formStatus.textContent = "Bitte wähle aus, ob du am Abreisetag noch mitisst.";
@@ -525,13 +574,11 @@
       formStatus.classList.add("hidden");
 
       try {
-        // Ablaufzeitpunkt: bei "Ja" Ende des Abreisetags, bei "Nein" Ende des Vortags
         const expiresDate = new Date(`${depDate}T23:59:59`);
-        if (!eatOnDeparture) {
-          expiresDate.setDate(expiresDate.getDate() - 1);
-        }
+        if (!eatOnDeparture) expiresDate.setDate(expiresDate.getDate() - 1);
 
         await addDoc(collection(db, "entries"), {
+          diet: dietChoice.value,
           allergies: document.getElementById("allergies").value.trim(),
           preferences: document.getElementById("preferences").value.trim(),
           eatOnDeparture,
@@ -564,16 +611,13 @@
       resetModal.classList.remove("hidden");
       resetModal.classList.add("flex");
     });
-
     document.getElementById("cancel-reset-btn").addEventListener("click", () => {
       resetModal.classList.add("hidden");
       resetModal.classList.remove("flex");
     });
-
     resetInput.addEventListener("input", () => {
       confirmResetBtn.disabled = resetInput.value.trim().toUpperCase() !== "LÖSCHEN";
     });
-
     confirmResetBtn.addEventListener("click", async () => {
       confirmResetBtn.disabled = true;
       confirmResetBtn.textContent = "Lösche...";
@@ -586,13 +630,9 @@
         if (!res.ok) throw new Error("Serverfehler: " + res.status);
         resetStatus.textContent = "✅ Alle Einträge wurden erfolgreich gelöscht.";
         resetStatus.className = "text-xs text-emerald-700 font-medium";
-        setTimeout(() => {
-          resetModal.classList.add("hidden");
-          resetModal.classList.remove("flex");
-        }, 1200);
+        setTimeout(() => { resetModal.classList.add("hidden"); resetModal.classList.remove("flex"); }, 1200);
       } catch (err) {
-        console.error(err);
-        resetStatus.textContent = "❌ Löschen fehlgeschlagen. Prüfe die Cloud Function URL.";
+        resetStatus.textContent = "❌ Löschen fehlgeschlagen.";
         resetStatus.className = "text-xs text-red-600 font-medium";
       } finally {
         confirmResetBtn.textContent = "Endgültig löschen";
@@ -604,18 +644,15 @@
       const container = document.getElementById("plan-days");
       const listContainer = document.getElementById("shopping-list");
       const cookContainer = document.getElementById("cooking-instructions");
-
       if (!currentPlan || !currentPlan.days) return;
 
       const factor = getPeopleCount() / basePeopleCount;
-
       container.innerHTML = "";
       listContainer.innerHTML = "";
       cookContainer.innerHTML = "";
 
       currentPlan.days.forEach((item) => {
         const isMeat = meatSelection.has(item.day) || !!item.isMeat;
-
         const card = document.createElement("div");
         card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/70";
         card.innerHTML = `
@@ -654,31 +691,21 @@
 
       const grouped = {};
       departmentOrder.forEach((d) => { grouped[d] = []; });
-
       (currentPlan.shoppingList || []).forEach((entry) => {
-        const dept = getDepartment(entry);
-        grouped[dept].push(scaleText(entry, factor));
+        grouped[getDepartment(entry)].push(scaleText(entry, factor));
       });
 
       let shopIdx = 0;
       departmentOrder.forEach((dept) => {
         const items = grouped[dept];
         if (!items || !items.length) return;
-
         const section = document.createElement("div");
         section.className = "space-y-2";
-        section.innerHTML = `
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1">
-            ${dept}
-          </h3>
-        `;
+        section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1">${dept}</h3>`;
         items.forEach((entry) => {
           const row = document.createElement("label");
           row.className = "flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 border border-slate-100 cursor-pointer text-sm";
-          row.innerHTML = `
-            <input type="checkbox" id="shop-${shopIdx++}" class="w-4 h-4 accent-emerald-600 rounded" />
-            <span class="text-slate-800">${entry}</span>
-          `;
+          row.innerHTML = `<input type="checkbox" id="shop-${shopIdx++}" class="w-4 h-4 accent-emerald-600 rounded" /><span class="text-slate-800">${entry}</span>`;
           section.appendChild(row);
         });
         listContainer.appendChild(section);
@@ -692,16 +719,13 @@
     const planErr = document.getElementById("plan-error");
 
     genBtn.addEventListener("click", async () => {
-      if (currentPlan) {
-        const ok = confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden komplett ersetzt. Wirklich neu generieren?");
-        if (!ok) return;
-      }
-
+      if (currentPlan && !confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden komplett ersetzt. Wirklich neu generieren?")) return;
       genBtn.disabled = true;
       loading.classList.remove("hidden");
       planErr.classList.add("hidden");
 
-      const people = getPeopleCount();
+      const dc = getActiveDietCounts();
+      const people = dc.total > 0 ? dc.total : 20;
 
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
@@ -710,6 +734,7 @@
           body: JSON.stringify({
             action: "full",
             peopleCount: people,
+            dietCounts: dc,
             meatDays: Array.from(meatSelection)
           })
         });
@@ -718,7 +743,6 @@
         basePeopleCount = people;
         renderPlan();
       } catch (err) {
-        console.error(err);
         planErr.textContent = "Konnte den Wochenplan nicht laden. Prüfe, ob die Cloud Function erreichbar ist.";
         planErr.classList.remove("hidden");
       } finally {
@@ -731,8 +755,8 @@
       const targetDay = currentPlan.days[index];
       btn.disabled = true;
       btn.textContent = "Lädt...";
-
-      const people = getPeopleCount();
+      const dc = getActiveDietCounts();
+      const people = dc.total > 0 ? dc.total : 20;
 
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
@@ -742,6 +766,7 @@
             action: "swap",
             day: targetDay.day,
             peopleCount: people,
+            dietCounts: dc,
             meatDays: Array.from(meatSelection),
             currentTitle: targetDay.title,
             otherTitles: currentPlan.days.map((d) => d.title)
@@ -754,7 +779,6 @@
         basePeopleCount = people;
         renderPlan();
       } catch (err) {
-        console.error(err);
         alert("Konnte diesen Tag gerade nicht tauschen.");
         btn.disabled = false;
         btn.textContent = "↻ Tauschen";
@@ -784,7 +808,10 @@
           return;
         }
         if (!res.ok) throw new Error("Serverfehler");
+        const data = await res.json();
         savedAdminPw = pw;
+        if (Array.isArray(data.weeklyStats)) weeklyStats = data.weeklyStats;
+        renderWeeklyStats();
         protectedArea.classList.remove("hidden");
         adminPwInput.value = "";
       } catch (err) {
@@ -803,12 +830,16 @@
           body: JSON.stringify({ action: "getEntries", password: savedAdminPw })
         });
         const data = await res.json();
+        if (Array.isArray(data.weeklyStats)) {
+          weeklyStats = data.weeklyStats;
+          renderWeeklyStats();
+        }
         if (!data.entries || !data.entries.length) {
           protectedOut.textContent = "Aktuell sind keine aktiven Einträge gespeichert.";
           return;
         }
         protectedOut.textContent = data.entries
-          .map((e, i) => `${i + 1}. Allergien: ${e.allergies} | Vorlieben: ${e.preferences} | Abreise: ${e.departureDate} (isst mit: ${e.eatOnDeparture})`)
+          .map((e, i) => `${i + 1}. [${e.diet}] Allergien: ${e.allergies} | Vorlieben: ${e.preferences} | Abreise: ${e.departureDate} (isst mit: ${e.eatOnDeparture})`)
           .join("\n");
       } catch (err) {
         protectedOut.textContent = "Fehler beim Laden der Einträge.";
@@ -827,11 +858,7 @@
         const res = await fetch(CLOUD_FUNCTION_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "explainPlan",
-            password: savedAdminPw,
-            days: currentPlan.days
-          })
+          body: JSON.stringify({ action: "explainPlan", password: savedAdminPw, days: currentPlan.days })
         });
         const data = await res.json();
         protectedOut.textContent = data.explanation || "Keine Begründung erhalten.";
@@ -840,7 +867,6 @@
       }
     });
 
-    // Admin: Bestehenden Essensplan per Freitext anpassen (ohne Datenbank-Einträge zu ändern)
     const modifyBtn = document.getElementById("admin-modify-btn");
     const modifyInput = document.getElementById("admin-modify-input");
     modifyBtn.addEventListener("click", async () => {
@@ -861,7 +887,8 @@
       protectedOut.classList.remove("hidden");
       protectedOut.textContent = "Die KI überarbeitet Wochenplan, Einkaufsliste und Kochanleitungen...";
 
-      const people = getPeopleCount();
+      const dc = getActiveDietCounts();
+      const people = dc.total > 0 ? dc.total : 20;
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
           method: "POST",
@@ -871,6 +898,7 @@
             password: savedAdminPw,
             instruction,
             peopleCount: people,
+            dietCounts: dc,
             meatDays: Array.from(meatSelection),
             currentDays: currentPlan.days
           })
@@ -880,10 +908,9 @@
         basePeopleCount = people;
         renderPlan();
         modifyInput.value = "";
-        protectedOut.textContent = "✅ Wochenplan, Einkaufsliste und Kochanleitungen wurden nach deiner Anweisung aktualisiert (Datenbank-Einträge blieben unverändert).";
+        protectedOut.textContent = "✅ Wochenplan, Einkaufsliste und Kochanleitungen wurden aktualisiert (Datenbank-Einträge blieben unverändert).";
       } catch (err) {
-        console.error(err);
-        protectedOut.textContent = "❌ Fehler beim Anpassen des Plans. Bitte versuche es erneut.";
+        protectedOut.textContent = "❌ Fehler beim Anpassen des Plans.";
       } finally {
         modifyBtn.disabled = false;
         modifyBtn.textContent = "Plan, Einkaufsliste & Anleitungen anpassen";
