@@ -259,7 +259,7 @@
 
             <div id="protected-output" class="hidden p-3.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 space-y-2 whitespace-pre-line"></div>
 
-            <!-- Neu: Zwei getrennte Lösch-Optionen im Admin-Bereich -->
+            <!-- Zwei getrennte Lösch-Optionen im Admin-Bereich -->
             <div class="p-4 rounded-xl border border-red-200 bg-red-50/60 space-y-3">
               <div>
                 <h4 class="text-xs font-semibold text-red-900">Datenbank & KI-Verlauf zurücksetzen</h4>
@@ -280,23 +280,29 @@
           </div>
         </div>
 
-        <!-- Wochenplan generieren -->
+        <!-- Wochenplan generieren / Nur Mengen neu berechnen -->
         <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / ersetzen</h3>
+              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / Mengen aktualisieren</h3>
               <p class="text-xs text-amber-900/80">
                 Nutzt die aktive Personenzahl (inkl. Korrektur) und alle aktiven Allergien, Vorlieben und Fleisch-Tage.
               </p>
             </div>
-            <button id="generate-btn" type="button"
-              class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition shrink-0 cursor-pointer text-sm">
-              Neuen Wochenplan generieren
-            </button>
+            <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+              <button id="recalc-btn" type="button"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2.5 rounded-lg transition cursor-pointer text-sm">
+                Nur Mengen neu berechnen
+              </button>
+              <button id="generate-btn" type="button"
+                class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition cursor-pointer text-sm">
+                Neuen Wochenplan generieren
+              </button>
+            </div>
           </div>
           <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
             <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
-            <p class="text-xs">Die KI erstellt den Wochenplan, die Einkaufsliste und die Kochanleitungen...</p>
+            <p class="text-xs">Die KI verarbeitet die Anfrage...</p>
           </div>
           <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
         </div>
@@ -605,7 +611,7 @@
       }
     });
 
-    // Modal-Logik für beide getrennten Lösch-Buttons (nur im Admin-Bereich)
+    // Modal-Logik für beide getrennten Lösch-Buttons
     const resetModal = document.getElementById("reset-modal");
     const resetModalTitle = document.getElementById("reset-modal-title");
     const resetModalDesc = document.getElementById("reset-modal-desc");
@@ -651,7 +657,6 @@
         });
         if (!res.ok) throw new Error("Serverfehler: " + res.status);
 
-        // Statistik auf 0 setzen
         weeklyStats = weeklyStats.map((w) => ({ ...w, vegan: 0, vegetarian: 0, meat: 0, total: 0 }));
 
         if (resetMode === "resetAll") {
@@ -761,12 +766,55 @@
     }
 
     const genBtn = document.getElementById("generate-btn");
+    const recalcBtn = document.getElementById("recalc-btn");
     const loading = document.getElementById("plan-loading");
     const planErr = document.getElementById("plan-error");
+
+    recalcBtn.addEventListener("click", async () => {
+      if (!currentPlan || !currentPlan.days || !currentPlan.days.length) {
+        planErr.textContent = "Generiere zuerst einen Wochenplan, bevor du die Mengen neu berechnest.";
+        planErr.classList.remove("hidden");
+        return;
+      }
+
+      recalcBtn.disabled = true;
+      genBtn.disabled = true;
+      loading.classList.remove("hidden");
+      planErr.classList.add("hidden");
+
+      const dc = getActiveDietCounts();
+      const people = dc.total > 0 ? dc.total : 20;
+
+      try {
+        const res = await fetch(CLOUD_FUNCTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "recalcQuantities",
+            peopleCount: people,
+            dietCounts: dc,
+            meatDays: Array.from(meatSelection),
+            currentDays: currentPlan.days
+          })
+        });
+        if (!res.ok) throw new Error("Serverfehler: " + res.status);
+        currentPlan = await res.json();
+        basePeopleCount = people;
+        renderPlan();
+      } catch (err) {
+        planErr.textContent = "Konnte die Mengen nicht neu berechnen. Prüfe, ob die Cloud Function erreichbar ist.";
+        planErr.classList.remove("hidden");
+      } finally {
+        loading.classList.add("hidden");
+        recalcBtn.disabled = false;
+        genBtn.disabled = false;
+      }
+    });
 
     genBtn.addEventListener("click", async () => {
       if (currentPlan && !confirm("Achtung: Der aktuelle Wochenplan, die Einkaufsliste und die Kochanleitungen werden komplett ersetzt. Wirklich neu generieren?")) return;
       genBtn.disabled = true;
+      recalcBtn.disabled = true;
       loading.classList.remove("hidden");
       planErr.classList.add("hidden");
 
@@ -794,6 +842,7 @@
       } finally {
         loading.classList.add("hidden");
         genBtn.disabled = false;
+        recalcBtn.disabled = false;
       }
     });
 
