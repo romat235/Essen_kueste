@@ -604,6 +604,9 @@
           <p class="text-sm text-slate-700 mt-1.5">${item.description || ""}</p>
           <p class="text-xs text-slate-600 mt-2"><strong>Aromen & Gewürze:</strong> ${item.spices || ""}</p>
           <p class="text-xs text-emerald-800 mt-1"><strong>Allergene:</strong> ${item.allergyTip || "Keine relevanten Allergene"}</p>
+          ${item.adaptationTip && item.adaptationTip !== "Keine Anpassung nötig"
+            ? `<p class="text-xs text-amber-800 mt-1"><strong>Anpassung / Ergänzung:</strong> ${item.adaptationTip}</p>`
+            : ""}
         `;
         container.appendChild(card);
 
