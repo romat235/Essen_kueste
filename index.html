@@ -26,7 +26,7 @@
       <div>
         <h1 class="text-2xl font-bold tracking-tight">Essensplanung</h1>
         <p class="text-slate-300 text-sm mt-0.5">
-          DGE-orientiert, leicht bekömmlich – für hohe Konzentration & körperliche Belastbarkeit.
+          DGE-orientiert, leicht bekömmlich – für hohe Konzentration &amp; körperliche Belastbarkeit.
         </p>
       </div>
       <div class="text-xs font-medium text-slate-300 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0 self-start sm:self-auto">
@@ -140,8 +140,8 @@
         </div>
 
         <div class="print-hidden mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1.5">
-          <p><strong class="text-slate-800">So erstellt die KI den Plan:</strong> Alle aktiven, anonymen Einträge (Vegan, Vegetarisch, Fleisch, Allergien & Vorlieben) sowie eventuelle Admin-Korrekturen fließen exakt in die Mengenberechnung ein – ohne starre Vorgaben. Sind alle aktiven Personen vegan, wird der gesamte Wochenplan zu 100 % vegan erstellt; isst niemand Fleisch, entfallen Fleisch- und Fischgerichte.</p>
-          <p><strong class="text-slate-800">Küche, Warmhalteplatte & Speicherung:</strong> Die Rezepte orientieren sich an den <strong>DGE-Empfehlungen</strong>, sind leicht bekömmlich für den Einsatz und so aufgebaut, dass auch 19-Jährige mit wenig Kocherfahrung Schritt für Schritt durch den Gesamtablauf (inkl. Gewürzmengen) kommen. Alle Gerichte sind auf <strong>bis zu 2 Stunden Warmhalteplatte</strong> ausgelegt. Plan, Einkaufsliste und Kochanleitungen bleiben geräteübergreifend gespeichert, bis sie neu generiert oder gelöscht werden.</p>
+          <p><strong class="text-slate-800">So erstellt die KI den Plan:</strong> Alle aktiven, anonymen Einträge (Vegan, Vegetarisch, Fleisch, Allergien &amp; Vorlieben) sowie eventuelle Admin-Korrekturen fließen exakt in die Mengenberechnung ein – ohne starre Vorgaben. Sind alle aktiven Personen vegan, wird der gesamte Wochenplan zu 100 % vegan erstellt; isst niemand Fleisch, entfallen Fleisch- und Fischgerichte.</p>
+          <p><strong class="text-slate-800">Küche, Warmhalteplatte &amp; Speicherung:</strong> Die Rezepte orientieren sich an den <strong>DGE-Empfehlungen</strong>, sind leicht bekömmlich für den Einsatz und so aufgebaut, dass auch 19-Jährige mit wenig Kocherfahrung Schritt für Schritt durch den Gesamtablauf (inkl. Gewürzmengen) kommen. Alle Gerichte sind auf <strong>bis zu 2 Stunden Warmhalteplatte</strong> ausgelegt. Plan, Einkaufsliste und Kochanleitungen bleiben geräteübergreifend gespeichert, bis sie neu generiert oder gelöscht werden.</p>
           <p><strong class="text-sky-900">KI-Foto-Tipp:</strong> In der Kochanleitung kannst du jedes Rezept mit deiner KI fotografieren, um noch einfachere und bessere Anleitungen zu kriegen.</p>
         </div>
 
@@ -173,7 +173,6 @@
           <p class="text-xs text-slate-500">Klicke auf einen Wochentag, um Gesamtablauf, Gewürzmengen und Warmhalte-Tipps aufzuklappen.</p>
         </div>
 
-        <!-- Gut sichtbarer KI-Foto-Tipp -->
         <div class="mb-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-sky-900 flex items-start gap-3">
           <span class="text-xl leading-none">📸</span>
           <div>
@@ -187,143 +186,167 @@
         </div>
       </div>
 
-      <!-- TAB 4: Verwaltung -->
+      <!-- TAB 4: Verwaltung (komplett passwortgeschützt) -->
       <div id="tab-admin" class="p-6 hidden space-y-6">
 
-        <!-- Passwortgeschützter Admin-Bereich -->
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-semibold text-slate-900">Geschützter Admin-Bereich (Personenzahl, Einträge, KI & Löschen)</h3>
-              <p class="text-xs text-slate-500">Nur mit Admin-Kennwort abrufbar.</p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <input type="password" id="admin-password" placeholder="Kennwort"
-                class="w-36 bg-white text-slate-900 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-slate-600" />
-              <button id="unlock-admin-btn" type="button"
-                class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer transition">
-                Entsperren
-              </button>
-            </div>
+        <!-- Sperrbildschirm -->
+        <div id="admin-lock-screen" class="max-w-xl mx-auto p-6 rounded-xl border border-slate-200 bg-slate-50 space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900">Verwaltung entsperren</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Der gesamte Bereich Verwaltung (Personenzahl, Einträge, Plan-Generierung, Tages-Steuerung &amp; Löschen) ist kennwortgeschützt.
+            </p>
           </div>
 
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="password" id="admin-password" placeholder="Kennwort eingeben"
+              class="flex-1 bg-white text-slate-900 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-700" />
+            <button id="unlock-admin-btn" type="button"
+              class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-4 py-2 rounded-lg cursor-pointer transition shrink-0">
+              Entsperren
+            </button>
+          </div>
           <p id="admin-pw-error" class="text-xs text-red-600 hidden"></p>
 
-          <div id="protected-admin-area" class="hidden pt-3 border-t border-slate-200 space-y-4">
-
-            <!-- 3-Wochen-Übersicht & Korrekturzahlen -->
-            <div class="p-3.5 bg-white border border-slate-200 rounded-lg space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <div>
-                  <h4 class="text-xs font-semibold text-slate-900">Personenzahl der nächsten 3 Wochen (inkl. Korrektur)</h4>
-                  <p class="text-[11px] text-slate-500">Die Korrekturzahl (+ / -) wird auf die ermittelte Zahl aufaddiert und fließt in den Wochenplan & die Einkaufsliste ein.</p>
-                </div>
-                <select id="active-week-select" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white">
-                  <option value="0">Woche 1 aktiv</option>
-                  <option value="1">Woche 2 aktiv</option>
-                  <option value="2">Woche 3 aktiv</option>
-                </select>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-slate-200 text-slate-500">
-                      <th class="py-1.5 pr-2 font-semibold">Woche</th>
-                      <th class="py-1.5 px-2 font-semibold text-center">Vegan</th>
-                      <th class="py-1.5 px-2 font-semibold text-center">Vegetarisch</th>
-                      <th class="py-1.5 px-2 font-semibold text-center">Esse Fleisch</th>
-                      <th class="py-1.5 pl-2 font-semibold text-center">Gesamt</th>
-                    </tr>
-                  </thead>
-                  <tbody id="weekly-stats-body" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button id="show-entries-btn" type="button"
-                class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
-                Alle bisherigen Einträge anzeigen
-              </button>
-              <button id="explain-plan-btn" type="button"
-                class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
-                KI fragen: Warum dieser Plan?
-              </button>
-            </div>
-
-            <!-- Freitextfeld zur Anpassung des Plans -->
-            <div class="p-3.5 bg-white border border-slate-200 rounded-lg space-y-2.5">
-              <label for="admin-modify-input" class="block text-xs font-semibold text-slate-800">
-                Essensplan per Anweisung ändern (ändert keine Datenbank-Einträge)
-              </label>
-              <textarea id="admin-modify-input" rows="2"
-                placeholder="z. B. Am Dienstag bitte etwas mit Kartoffeln statt Nudeln, oder alle Gerichte etwas schneller kochbar machen..."
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
-              <button id="admin-modify-btn" type="button"
-                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-lg cursor-pointer transition">
-                Plan, Einkaufsliste & Anleitungen anpassen
-              </button>
-            </div>
-
-            <div id="protected-output" class="hidden p-3.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 space-y-2 whitespace-pre-line"></div>
-
-            <!-- Zwei getrennte Lösch-Optionen im Admin-Bereich -->
-            <div class="p-4 rounded-xl border border-red-200 bg-red-50/60 space-y-3">
-              <div>
-                <h4 class="text-xs font-semibold text-red-900">Datenbank & KI-Verlauf zurücksetzen</h4>
-                <p class="text-[11px] text-red-800/80">Wähle aus, ob nur die gespeicherten Einträge aus der Tabelle oder wirklich alles (inkl. gespeichertem Plan, Einkaufsliste, Kochanleitungen, Korrekturen & Eingaben) gelöscht werden soll.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button id="open-reset-db-btn" type="button"
-                  class="text-xs font-medium text-red-700 bg-white hover:bg-red-50 border border-red-300 px-3.5 py-2 rounded-lg transition cursor-pointer">
-                  Datensätze aus der Tabelle löschen
-                </button>
-                <button id="open-reset-all-btn" type="button"
-                  class="text-xs font-medium text-white bg-red-600 hover:bg-red-700 px-3.5 py-2 rounded-lg transition cursor-pointer">
-                  Alle bisherigen Daten & Prompts aus der KI löschen
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Wochenplan generieren / Nur Mengen neu berechnen -->
-        <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / Mengen aktualisieren</h3>
-              <p class="text-xs text-amber-900/80">
-                Nutzt die echte aktive Personenzahl (inkl. Admin-Korrektur) und speichert das Ergebnis geräteübergreifend.
+          <!-- Dicker Kosten- & Missbrauchshinweis für Kennwort-Reset -->
+          <div class="p-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-950 space-y-3">
+            <div class="text-xs leading-relaxed">
+              <p class="font-extrabold uppercase tracking-wide text-red-700 text-sm">
+                ⚠️ ACHTUNG: Kennwort-Reset kann Kosten verursachen!
+              </p>
+              <p class="mt-1">
+                Das Generieren und Versenden eines neuen Kennworts an <strong>robin@mathusek.eu</strong> löst Server- und E-Mail-Aufrufe aus und kann <strong>Kosten verursachen</strong>.
+                <strong>Übermäßiges Anklicken unbedingt vermeiden!</strong> Limit: maximal <strong>1× pro Woche</strong>.
               </p>
             </div>
-            <div class="flex flex-col sm:flex-row gap-2 shrink-0">
-              <button id="recalc-btn" type="button"
-                class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2.5 rounded-lg transition cursor-pointer text-sm">
-                Nur Mengen neu berechnen
+            <button id="reset-password-btn" type="button"
+              class="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg cursor-pointer transition">
+              Neues Kennwort generieren &amp; per E-Mail senden
+            </button>
+            <p id="reset-password-status" class="text-xs hidden font-medium"></p>
+          </div>
+        </div>
+
+        <!-- Gesamter geschützter Verwaltungsbereich -->
+        <div id="protected-admin-area" class="hidden space-y-6">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              Verwaltung entsperrt
+            </span>
+            <button id="lock-admin-btn" type="button"
+              class="text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-300 bg-white px-3 py-1.5 rounded-lg cursor-pointer">
+              Sperren
+            </button>
+          </div>
+
+          <!-- 3-Wochen-Übersicht & Korrekturzahlen -->
+          <div class="p-3.5 bg-white border border-slate-200 rounded-lg space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+              <div>
+                <h4 class="text-xs font-semibold text-slate-900">Personenzahl der nächsten 3 Wochen (inkl. Korrektur)</h4>
+                <p class="text-[11px] text-slate-500">Die Korrekturzahl (+ / -) wird auf die ermittelte Zahl aufaddiert und fließt in den Wochenplan &amp; die Einkaufsliste ein.</p>
+              </div>
+              <select id="active-week-select" class="text-xs border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                <option value="0">Woche 1 aktiv</option>
+                <option value="1">Woche 2 aktiv</option>
+                <option value="2">Woche 3 aktiv</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500">
+                    <th class="py-1.5 pr-2 font-semibold">Woche</th>
+                    <th class="py-1.5 px-2 font-semibold text-center">Vegan</th>
+                    <th class="py-1.5 px-2 font-semibold text-center">Vegetarisch</th>
+                    <th class="py-1.5 px-2 font-semibold text-center">Esse Fleisch</th>
+                    <th class="py-1.5 pl-2 font-semibold text-center">Gesamt</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-stats-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="show-entries-btn" type="button"
+              class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
+              Alle bisherigen Einträge anzeigen
+            </button>
+            <button id="explain-plan-btn" type="button"
+              class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium px-3.5 py-2 rounded-lg cursor-pointer transition">
+              KI fragen: Warum dieser Plan?
+            </button>
+          </div>
+
+          <!-- Freitextfeld zur Anpassung des Plans -->
+          <div class="p-3.5 bg-white border border-slate-200 rounded-lg space-y-2.5">
+            <label for="admin-modify-input" class="block text-xs font-semibold text-slate-800">
+              Essensplan per Anweisung ändern (ändert keine Datenbank-Einträge)
+            </label>
+            <textarea id="admin-modify-input" rows="2"
+              placeholder="z. B. Am Dienstag bitte etwas mit Kartoffeln statt Nudeln..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            <button id="admin-modify-btn" type="button"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-lg cursor-pointer transition">
+              Plan, Einkaufsliste &amp; Anleitungen anpassen
+            </button>
+          </div>
+
+          <div id="protected-output" class="hidden p-3.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 space-y-2 whitespace-pre-line"></div>
+
+          <!-- Wochenplan generieren / Nur Mengen neu berechnen -->
+          <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/70 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-amber-950">Wochenplan erstellen / Mengen aktualisieren</h3>
+                <p class="text-xs text-amber-900/80">Nutzt die echte aktive Personenzahl (inkl. Admin-Korrektur) und speichert das Ergebnis geräteübergreifend.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+                <button id="recalc-btn" type="button"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2.5 rounded-lg transition cursor-pointer text-sm">
+                  Nur Mengen neu berechnen
+                </button>
+                <button id="generate-btn" type="button"
+                  class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition cursor-pointer text-sm">
+                  Neuen Wochenplan generieren
+                </button>
+              </div>
+            </div>
+            <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
+              <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
+              <p class="text-xs">Die KI verarbeitet die Anfrage und speichert den Plan...</p>
+            </div>
+            <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
+          </div>
+
+          <!-- Wochentage verwalten -->
+          <div class="space-y-2.5">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">Tage einzeln steuern (Fleisch &amp; Tauschen)</h3>
+              <p class="text-xs text-slate-500">Wähle hier die Tage mit Fleisch aus oder tausche ein einzelnes Gericht gezielt aus.</p>
+            </div>
+            <div id="admin-days" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden"></div>
+          </div>
+
+          <!-- Zwei getrennte Lösch-Optionen -->
+          <div class="p-4 rounded-xl border border-red-200 bg-red-50/60 space-y-3">
+            <div>
+              <h4 class="text-xs font-semibold text-red-900">Datenbank &amp; KI-Verlauf zurücksetzen</h4>
+              <p class="text-[11px] text-red-800/80">Wähle aus, ob nur die gespeicherten Einträge aus der Tabelle oder wirklich alles gelöscht werden soll.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="open-reset-db-btn" type="button"
+                class="text-xs font-medium text-red-700 bg-white hover:bg-red-50 border border-red-300 px-3.5 py-2 rounded-lg transition cursor-pointer">
+                Datensätze aus der Tabelle löschen
               </button>
-              <button id="generate-btn" type="button"
-                class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg transition cursor-pointer text-sm">
-                Neuen Wochenplan generieren
+              <button id="open-reset-all-btn" type="button"
+                class="text-xs font-medium text-white bg-red-600 hover:bg-red-700 px-3.5 py-2 rounded-lg transition cursor-pointer">
+                Alle bisherigen Daten &amp; Prompts aus der KI löschen
               </button>
             </div>
           </div>
-          <div id="plan-loading" class="hidden py-4 text-center text-slate-600">
-            <div class="inline-block w-5 h-5 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin mb-1"></div>
-            <p class="text-xs">Die KI verarbeitet die Anfrage und speichert den Plan...</p>
-          </div>
-          <div id="plan-error" class="hidden p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs"></div>
         </div>
-
-        <!-- Wochentage verwalten -->
-        <div class="space-y-2.5">
-          <div>
-            <h3 class="text-sm font-semibold text-slate-900">Tage einzeln steuern (Fleisch & Tauschen)</h3>
-            <p class="text-xs text-slate-500">Wähle hier die Tage mit Fleisch aus oder tausche ein einzelnes Gericht gezielt aus.</p>
-          </div>
-          <div id="admin-days" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden"></div>
-        </div>
-
       </div>
     </section>
 
@@ -375,6 +398,7 @@
     const meatSelection = new Set();
     let currentPlan = null;
     let basePeopleCount = 0;
+    let savedAdminPw = "";
 
     let weeklyStats = [
       { weekIndex: 0, label: "Woche 1", vegan: 0, vegetarian: 0, meat: 0, total: 0 },
@@ -573,23 +597,11 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const dietChoice = document.querySelector('input[name="diet"]:checked');
-      if (!dietChoice) {
-        formStatus.textContent = "Bitte wähle aus, ob du Vegan, Vegetarisch oder Fleisch isst.";
-        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
-        return;
-      }
+      if (!dietChoice) return;
       const depDate = departureInput.value;
-      if (!depDate) {
-        formStatus.textContent = "Bitte gib dein Abreisedatum an.";
-        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
-        return;
-      }
+      if (!depDate) return;
       const eatChoice = document.querySelector('input[name="eat-on-departure"]:checked');
-      if (!eatChoice) {
-        formStatus.textContent = "Bitte wähle aus, ob du am Abreisetag noch mitisst.";
-        formStatus.className = "text-sm mt-2 text-red-600 font-medium";
-        return;
-      }
+      if (!eatChoice) return;
       const eatOnDeparture = eatChoice.value === "yes";
 
       submitBtn.disabled = true;
@@ -615,7 +627,7 @@
         await loadInitialData();
       } catch (err) {
         console.error(err);
-        formStatus.textContent = "❌ Fehler beim Speichern. Bitte prüfe die Firestore-Regeln oder versuche es später erneut.";
+        formStatus.textContent = "❌ Fehler beim Speichern.";
         formStatus.className = "text-sm mt-2 text-red-600 font-medium";
       } finally {
         submitBtn.disabled = false;
@@ -623,7 +635,6 @@
       }
     });
 
-    // Modal-Logik für beide getrennten Lösch-Buttons
     const resetModal = document.getElementById("reset-modal");
     const resetModalTitle = document.getElementById("reset-modal-title");
     const resetModalDesc = document.getElementById("reset-modal-desc");
@@ -650,7 +661,6 @@
 
     document.getElementById("open-reset-db-btn").addEventListener("click", () => openResetModal("resetEntries"));
     document.getElementById("open-reset-all-btn").addEventListener("click", () => openResetModal("resetAll"));
-
     document.getElementById("cancel-reset-btn").addEventListener("click", () => {
       resetModal.classList.add("hidden");
       resetModal.classList.remove("flex");
@@ -735,13 +745,11 @@
         card.innerHTML = `
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">${item.day}</span>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${badgeClass}">
-              ${badgeText}
-            </span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
           </div>
           <h3 class="text-base font-semibold text-slate-900 mt-1">${item.title}</h3>
           <p class="text-sm text-slate-700 mt-1.5">${item.description || ""}</p>
-          <p class="text-xs text-slate-600 mt-2"><strong>Aromen & Gewürze:</strong> ${item.spices || ""}</p>
+          <p class="text-xs text-slate-600 mt-2"><strong>Aromen &amp; Gewürze:</strong> ${item.spices || ""}</p>
           <p class="text-xs text-amber-900 mt-1"><strong>Warmhalteplatte (bis 2 Std.):</strong> ${holdingText}</p>
           <p class="text-xs text-emerald-800 mt-1"><strong>Allergene:</strong> ${item.allergyTip || "Keine relevanten Allergene"}</p>
           ${item.adaptationTip && item.adaptationTip !== "Keine Anpassung nötig"
@@ -769,7 +777,7 @@
             <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950">
               🔥 <strong>Warmhalteplatte (bis 2 Std.):</strong> ${holdingText}
             </div>
-            ${item.spices ? `<div class="text-xs text-slate-700"><strong class="uppercase text-slate-500">Gewürze & Öle:</strong> ${scaleText(item.spices, factor)}</div>` : ""}
+            ${item.spices ? `<div class="text-xs text-slate-700"><strong class="uppercase text-slate-500">Gewürze &amp; Öle:</strong> ${scaleText(item.spices, factor)}</div>` : ""}
             ${ingHtml ? `<div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Alle Zutaten (inkl. Mengen)</p><ul class="list-disc list-inside text-xs space-y-0.5">${ingHtml}</ul></div>` : ""}
             <div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Gesamtablauf (Schritt für Schritt)</p><ol class="list-decimal list-inside space-y-1.5 text-sm">${stepsHtml}</ol></div>
           </div>
@@ -813,11 +821,10 @@
         planErr.classList.remove("hidden");
         return;
       }
-
       const dc = getActiveDietCounts();
       const people = getPeopleCount();
       if (people < 1) {
-        planErr.textContent = "Es sind aktuell 0 Personen eingetragen. Bitte trage zuerst mindestens eine Person ein oder nutze im Admin-Bereich eine Korrekturzahl.";
+        planErr.textContent = "Es sind aktuell 0 Personen eingetragen.";
         planErr.classList.remove("hidden");
         return;
       }
@@ -833,6 +840,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "recalcQuantities",
+            password: savedAdminPw,
             peopleCount: people,
             dietCounts: dc,
             meatDays: Array.from(meatSelection),
@@ -844,7 +852,7 @@
         basePeopleCount = people;
         renderPlan();
       } catch (err) {
-        planErr.textContent = "Konnte die Mengen nicht neu berechnen. Prüfe, ob die Cloud Function erreichbar ist.";
+        planErr.textContent = "Konnte die Mengen nicht neu berechnen.";
         planErr.classList.remove("hidden");
       } finally {
         loading.classList.add("hidden");
@@ -857,7 +865,7 @@
       const dc = getActiveDietCounts();
       const people = getPeopleCount();
       if (people < 1) {
-        planErr.textContent = "Es sind aktuell 0 Personen eingetragen. Bitte trage zuerst mindestens eine Person ein oder nutze im Admin-Bereich eine Korrekturzahl.";
+        planErr.textContent = "Es sind aktuell 0 Personen eingetragen.";
         planErr.classList.remove("hidden");
         return;
       }
@@ -873,6 +881,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "full",
+            password: savedAdminPw,
             peopleCount: people,
             dietCounts: dc,
             meatDays: Array.from(meatSelection)
@@ -883,7 +892,7 @@
         basePeopleCount = people;
         renderPlan();
       } catch (err) {
-        planErr.textContent = "Konnte den Wochenplan nicht laden. Prüfe, ob die Cloud Function erreichbar ist.";
+        planErr.textContent = "Konnte den Wochenplan nicht laden.";
         planErr.classList.remove("hidden");
       } finally {
         loading.classList.add("hidden");
@@ -905,6 +914,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "swap",
+            password: savedAdminPw,
             day: targetDay.day,
             peopleCount: people,
             dietCounts: dc,
@@ -926,11 +936,13 @@
       }
     }
 
-    let savedAdminPw = "";
+    const lockScreen = document.getElementById("admin-lock-screen");
     const adminPwInput = document.getElementById("admin-password");
     const adminPwErr = document.getElementById("admin-pw-error");
     const protectedArea = document.getElementById("protected-admin-area");
     const protectedOut = document.getElementById("protected-output");
+    const resetPwBtn = document.getElementById("reset-password-btn");
+    const resetPwStatus = document.getElementById("reset-password-status");
 
     document.getElementById("unlock-admin-btn").addEventListener("click", async () => {
       const pw = adminPwInput.value;
@@ -946,6 +958,7 @@
           adminPwErr.textContent = "Falsches Kennwort.";
           adminPwErr.classList.remove("hidden");
           protectedArea.classList.add("hidden");
+          lockScreen.classList.remove("hidden");
           return;
         }
         if (!res.ok) throw new Error("Serverfehler");
@@ -953,12 +966,28 @@
         savedAdminPw = pw;
         if (Array.isArray(data.weeklyStats)) weeklyStats = data.weeklyStats;
         renderWeeklyStats();
+        renderAdminDays();
+        lockScreen.classList.add("hidden");
         protectedArea.classList.remove("hidden");
         adminPwInput.value = "";
       } catch (err) {
         adminPwErr.textContent = "Verbindung zur Cloud Function fehlgeschlagen.";
         adminPwErr.classList.remove("hidden");
       }
+    });
+
+    document.getElementById("lock-admin-btn").addEventListener("click", () => {
+      savedAdminPw = "";
+      protectedArea.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      protectedOut.classList.add("hidden");
+      adminPwInput.value = "";
+    });
+
+    resetPwBtn.addEventListener("click", () => {
+      resetPwStatus.classList.remove("hidden");
+      resetPwStatus.className = "text-xs font-semibold text-amber-800";
+      resetPwStatus.textContent = "Diese Funktion steht noch nicht zur Verfügung.";
     });
 
     document.getElementById("show-entries-btn").addEventListener("click", async () => {
@@ -1100,4 +1129,4 @@
     loadInitialData();
   </script>
 </body>
-</html>
+</html>v
