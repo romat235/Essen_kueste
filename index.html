@@ -139,11 +139,10 @@
           </button>
         </div>
 
-        <div class="print-hidden mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-          <strong class="text-slate-800">So erstellt die KI den Plan:</strong>
-          Alle aktiven, anonymen Einträge (Vegan/Vegetarisch/Fleisch, Allergien & Vorlieben) werden mit den
-          <strong>DGE-Empfehlungen</strong> kombiniert. Sind alle Personen vegan, wird der komplette Plan zu 100 % vegan erstellt.
-          Alle Zutaten für Zusatzoptionen landen direkt auf der Einkaufsliste.
+        <div class="print-hidden mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1.5">
+          <p><strong class="text-slate-800">So erstellt die KI den Plan:</strong> Alle aktiven, anonymen Einträge (Vegan, Vegetarisch, Fleisch, Allergien & Vorlieben) sowie eventuelle Admin-Korrekturen fließen exakt in die Mengenberechnung ein – ohne starre Vorgaben. Sind alle aktiven Personen vegan, wird der gesamte Wochenplan zu 100 % vegan erstellt; isst niemand Fleisch, entfallen Fleisch- und Fischgerichte.</p>
+          <p><strong class="text-slate-800">Küche, Warmhalteplatte & Speicherung:</strong> Die Rezepte orientieren sich an den <strong>DGE-Empfehlungen</strong>, sind leicht bekömmlich für den Einsatz und so aufgebaut, dass auch 19-Jährige mit wenig Kocherfahrung Schritt für Schritt durch den Gesamtablauf (inkl. Gewürzmengen) kommen. Alle Gerichte sind auf <strong>bis zu 2 Stunden Warmhalteplatte</strong> ausgelegt. Plan, Einkaufsliste und Kochanleitungen bleiben geräteübergreifend gespeichert, bis sie neu generiert oder gelöscht werden.</p>
+          <p><strong class="text-sky-900">KI-Foto-Tipp:</strong> In der Kochanleitung kannst du jedes Rezept mit deiner KI fotografieren, um noch einfachere und bessere Anleitungen zu kriegen.</p>
         </div>
 
         <div id="plan-days" class="space-y-4">
@@ -158,7 +157,7 @@
             <h2 class="text-lg font-semibold text-slate-900">
               Einkaufsliste (<span id="label-people-list">–</span> Personen)
             </h2>
-            <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – inkl. aller veganen/vegetarischen Zusatzoptionen.</p>
+            <p class="text-xs text-slate-500">Sortiert nach Supermarktabteilung – inkl. Gewürzen, Ölen und aller veganen/vegetarischen Zusatzoptionen.</p>
           </div>
           <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">Geräteübergreifend</span>
         </div>
@@ -171,7 +170,7 @@
       <div id="tab-cook" class="p-6 hidden">
         <div class="mb-4">
           <h2 class="text-lg font-semibold text-slate-900">Kochanleitung (<span id="label-people-cook">–</span> Personen)</h2>
-          <p class="text-xs text-slate-500">Klicke auf einen Wochentag, um die Schritt-für-Schritt-Anleitung aufzuklappen.</p>
+          <p class="text-xs text-slate-500">Klicke auf einen Wochentag, um Gesamtablauf, Gewürzmengen und Warmhalte-Tipps aufzuklappen.</p>
         </div>
 
         <!-- Gut sichtbarer KI-Foto-Tipp -->
@@ -729,6 +728,7 @@
           ? "bg-rose-100 text-rose-800"
           : (isVegan ? "bg-teal-100 text-teal-800" : "bg-emerald-100 text-emerald-800");
         const badgeText = isMeat ? "Mit Fleisch" : (isVegan ? "Vegan" : "Vegetarisch");
+        const holdingText = item.holdingTip || "Bis zu 2 Stunden auf der Warmhalteplatte: leicht bissfest garen, ggf. etwas Flüssigkeit nachgießen und empfindliche Kräuter erst beim Servieren zugeben.";
 
         const card = document.createElement("div");
         card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/70";
@@ -742,6 +742,7 @@
           <h3 class="text-base font-semibold text-slate-900 mt-1">${item.title}</h3>
           <p class="text-sm text-slate-700 mt-1.5">${item.description || ""}</p>
           <p class="text-xs text-slate-600 mt-2"><strong>Aromen & Gewürze:</strong> ${item.spices || ""}</p>
+          <p class="text-xs text-amber-900 mt-1"><strong>Warmhalteplatte (bis 2 Std.):</strong> ${holdingText}</p>
           <p class="text-xs text-emerald-800 mt-1"><strong>Allergene:</strong> ${item.allergyTip || "Keine relevanten Allergene"}</p>
           ${item.adaptationTip && item.adaptationTip !== "Keine Anpassung nötig"
             ? `<p class="text-xs text-amber-800 mt-1"><strong>Anpassung / Ergänzung:</strong> ${item.adaptationTip}</p>`
@@ -761,12 +762,16 @@
             </span>
             <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
           </summary>
-          <div class="px-4 pb-4 pt-1 border-t border-slate-200 space-y-3 text-sm text-slate-700">
+          <div class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3 text-sm text-slate-700">
             <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900">
               📸 <strong>Tipp:</strong> Fotografiere dieses Rezept mit deiner KI, um noch einfachere und bessere Anleitungen zu kriegen!
             </div>
-            ${ingHtml ? `<div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Zutaten</p><ul class="list-disc list-inside text-xs space-y-0.5">${ingHtml}</ul></div>` : ""}
-            <div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Schritt-für-Schritt</p><ol class="list-decimal list-inside space-y-1.5 text-sm">${stepsHtml}</ol></div>
+            <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-950">
+              🔥 <strong>Warmhalteplatte (bis 2 Std.):</strong> ${holdingText}
+            </div>
+            ${item.spices ? `<div class="text-xs text-slate-700"><strong class="uppercase text-slate-500">Gewürze & Öle:</strong> ${scaleText(item.spices, factor)}</div>` : ""}
+            ${ingHtml ? `<div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Alle Zutaten (inkl. Mengen)</p><ul class="list-disc list-inside text-xs space-y-0.5">${ingHtml}</ul></div>` : ""}
+            <div><p class="text-xs font-semibold uppercase text-slate-500 mb-1">Gesamtablauf (Schritt für Schritt)</p><ol class="list-decimal list-inside space-y-1.5 text-sm">${stepsHtml}</ol></div>
           </div>
         `;
         cookContainer.appendChild(details);
@@ -1061,7 +1066,6 @@
       window.print();
     });
 
-    // Beim Start: gespeicherten Wochenplan + echte Personenanzahl geräteübergreifend aus Firestore laden
     async function loadInitialData() {
       try {
         const res = await fetch(CLOUD_FUNCTION_URL, {
